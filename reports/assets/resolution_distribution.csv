@@ -1,0 +1,109 @@
+service_category,resolution_bucket,completed_requests
+311- Call Center,<1 day,19588
+311- Emergencies,<1 day,58
+Adjudication Services,<1 day,12
+Adjudication Services,1-2 days,20
+Adjudication Services,3-6 days,73
+Adjudication Services,7-13 days,944
+Department of Buildings (DOB),<1 day,37
+Department of Buildings (DOB),1-2 days,314
+Department of Buildings (DOB),14-29 days,644
+Department of Buildings (DOB),3-6 days,1102
+Department of Buildings (DOB),30+ days,157
+Department of Buildings (DOB),7-13 days,1398
+Department of Energy and Environment,<1 day,242
+Department of Energy and Environment,1-2 days,41
+Department of Energy and Environment,14-29 days,22
+Department of Energy and Environment,3-6 days,167
+Department of Energy and Environment,30+ days,6
+Department of Energy and Environment,7-13 days,168
+Department of Transportation,<1 day,2118
+Department of Transportation,1-2 days,74
+Department of Transportation,14-29 days,94
+Department of Transportation,3-6 days,118
+Department of Transportation,30+ days,224
+Department of Transportation,7-13 days,49
+DFHV - Department of For-Hire Vehicles,<1 day,2
+DFHV - Department of For-Hire Vehicles,1-2 days,1
+DFHV - Department of For-Hire Vehicles,14-29 days,6
+DFHV - Department of For-Hire Vehicles,7-13 days,6
+DOH- Department Of Health,<1 day,6766
+DOH- Department Of Health,1-2 days,5299
+DOH- Department Of Health,14-29 days,62
+DOH- Department Of Health,3-6 days,3811
+DOH- Department Of Health,30+ days,69
+DOH- Department Of Health,7-13 days,631
+Driver Vehicle Services,<1 day,88
+Driver Vehicle Services,1-2 days,223
+Driver Vehicle Services,3-6 days,720
+Driver Vehicle Services,7-13 days,3998
+FEMS,14-29 days,3
+FEMS,30+ days,20
+FEMS,7-13 days,1
+FEMS-Special Events,30+ days,4
+PEMA- Parking Enforcement Management Administration,<1 day,79660
+PEMA- Parking Enforcement Management Administration,1-2 days,4643
+PEMA- Parking Enforcement Management Administration,14-29 days,821
+PEMA- Parking Enforcement Management Administration,3-6 days,2430
+PEMA- Parking Enforcement Management Administration,30+ days,444
+PEMA- Parking Enforcement Management Administration,7-13 days,940
+Serve DC,<1 day,1529
+SIOD,<1 day,12
+SIOD,1-2 days,14
+SIOD,14-29 days,133
+SIOD,3-6 days,35
+SIOD,30+ days,499
+SIOD,7-13 days,84
+SNOW,<1 day,2
+SNOW,1-2 days,9
+SNOW,14-29 days,11
+SNOW,3-6 days,20
+SNOW,7-13 days,30
+SWMA- Solid Waste Management Administration,<1 day,2637
+SWMA- Solid Waste Management Administration,1-2 days,6926
+SWMA- Solid Waste Management Administration,14-29 days,11276
+SWMA- Solid Waste Management Administration,3-6 days,15197
+SWMA- Solid Waste Management Administration,30+ days,2547
+SWMA- Solid Waste Management Administration,7-13 days,15762
+SWMA- Solid Waste Management Admistration,<1 day,21043
+SWMA- Solid Waste Management Admistration,1-2 days,31326
+SWMA- Solid Waste Management Admistration,14-29 days,18376
+SWMA- Solid Waste Management Admistration,3-6 days,52364
+SWMA- Solid Waste Management Admistration,30+ days,4858
+SWMA- Solid Waste Management Admistration,7-13 days,42972
+Toa- Trans Sys Mnt,<1 day,7140
+Toa- Trans Sys Mnt,1-2 days,1245
+Toa- Trans Sys Mnt,14-29 days,157
+Toa- Trans Sys Mnt,3-6 days,401
+Toa- Trans Sys Mnt,30+ days,167
+Toa- Trans Sys Mnt,7-13 days,227
+Toa-Street & Bridge Maintenance,<1 day,1016
+Toa-Street & Bridge Maintenance,1-2 days,2267
+Toa-Street & Bridge Maintenance,14-29 days,368
+Toa-Street & Bridge Maintenance,3-6 days,1213
+Toa-Street & Bridge Maintenance,30+ days,1125
+Toa-Street & Bridge Maintenance,7-13 days,244
+Transportation Operations Administration,<1 day,3250
+Transportation Operations Administration,1-2 days,1768
+Transportation Operations Administration,14-29 days,344
+Transportation Operations Administration,3-6 days,645
+Transportation Operations Administration,30+ days,532
+Transportation Operations Administration,7-13 days,394
+Transportation Policy & Planning Administration,<1 day,35
+Transportation Policy & Planning Administration,1-2 days,34
+Transportation Policy & Planning Administration,14-29 days,121
+Transportation Policy & Planning Administration,3-6 days,53
+Transportation Policy & Planning Administration,30+ days,154
+Transportation Policy & Planning Administration,7-13 days,55
+Unknown,<1 day,8451
+Unknown,1-2 days,2920
+Unknown,14-29 days,1117
+Unknown,3-6 days,2012
+Unknown,30+ days,3889
+Unknown,7-13 days,1289
+Urban Forrestry,<1 day,8500
+Urban Forrestry,1-2 days,3205
+Urban Forrestry,14-29 days,668
+Urban Forrestry,3-6 days,1602
+Urban Forrestry,30+ days,1765
+Urban Forrestry,7-13 days,728

@@ -1,0 +1,54 @@
+---
+title: "Methods"
+---
+
+## Pipeline summary
+
+All extraction, cleaning, spatial assignment, loading, validation, and result export steps are implemented in one reproducible notebook: `notebooks/01_exploration.ipynb`.
+
+## Extraction and pagination
+
+- Source API queried from ArcGIS REST.
+- `returnIdsOnly=true` first retrieves all source `OBJECTID` values.
+- Extraction then paginates in **1,000-record OBJECTID chunks** (`WHERE OBJECTID IN (...)`) to avoid large-offset query instability.
+- Completeness validated by comparing fetched row count to API `returnCountOnly`.
+
+## Database design
+
+- `staging.raw_service_requests_2025`: source-preserving ingest table.
+- `staging.neighborhood_clusters`: cluster boundary attributes + geometry WKT.
+- `analytics.service_requests_2025`: deduplicated analytical table with cluster assignment and derived flags.
+
+Schema and indexes are defined in `sql/01_schema.sql`.
+
+## Cleaning and metric construction
+
+- Epoch-millisecond ArcGIS dates converted to timestamps.
+- Requests deduplicated on `SERVICEREQUESTID` (latest record retained by `EDITED`, `OBJECTID`).
+- Resolution durations computed from `ADDDATE` to `RESOLUTIONDATE`.
+- Unresolved-at-period-end indicator captures right-censored records.
+- Negative duration records are flagged and excluded from percentile timing metrics.
+
+## Spatial join
+
+- GeoPandas point-in-polygon join from request points to cluster polygons.
+- CRS inspected from metadata and harmonized before join.
+- Primary predicate: `within`; fallback edge handling with `intersects` for boundary cases.
+- Duplicate spatial matches are resolved to a single cluster and counted.
+- Unmatched requests are retained and reported.
+
+## Analytical SQL
+
+Three SQL analysis modules are implemented as views in `sql/02_analysis.sql`:
+
+1. The City's Inbox.
+2. The Waiting Game.
+3. Unequal Service? (with a transparent case-mix-adjusted within-7-day comparison).
+
+Validation checks are implemented in `sql/03_validation.sql`.
+
+## Limits
+
+- Results are descriptive and observational.
+- Closure timestamps are administrative outcomes, not direct quality audits.
+- Cluster-level comparisons can reflect reporting behavior and service mix composition.

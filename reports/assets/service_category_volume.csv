@@ -1,0 +1,25 @@
+service_category,request_count,pct_of_requests,agencies_involved
+SWMA- Solid Waste Management Admistration,174681,39.65,1
+PEMA- Parking Enforcement Management Administration,89235,20.25,1
+SWMA- Solid Waste Management Administration,56394,12.8,1
+Unknown,22865,5.19,10
+311- Call Center,19595,4.45,1
+Urban Forrestry,18539,4.21,1
+DOH- Department Of Health,17222,3.91,1
+Toa- Trans Sys Mnt,9397,2.13,1
+Toa-Street & Bridge Maintenance,7848,1.78,1
+Transportation Operations Administration,7277,1.65,1
+Driver Vehicle Services,5124,1.16,1
+Department of Buildings (DOB),3919,0.89,1
+Department of Transportation,2767,0.63,1
+SIOD,1672,0.38,1
+Serve DC,1529,0.35,1
+Adjudication Services,1083,0.25,1
+Department of Energy and Environment,655,0.15,1
+Transportation Policy & Planning Administration,487,0.11,1
+FEMS-Smoke Alarms,84,0.02,1
+SNOW,72,0.02,1
+311- Emergencies,58,0.01,1
+FEMS,37,0.01,1
+DFHV - Department of For-Hire Vehicles,17,0.0,1
+FEMS-Special Events,5,0.0,1

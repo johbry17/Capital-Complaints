@@ -1,0 +1,57 @@
+---
+title: "Analysis"
+---
+
+## 1) The City's Inbox
+
+High-volume reporting is concentrated in sanitation and parking-enforcement request categories, with substantial differences in request counts across neighborhood clusters.
+
+### Service-category volume
+
+```{=html}
+<iframe src="assets/category_volume.html" width="100%" height="520" style="border:0;" loading="lazy"></iframe>
+```
+
+### Most frequent problem types
+
+```{=html}
+<iframe src="assets/top_problem_types.html" width="100%" height="560" style="border:0;" loading="lazy"></iframe>
+```
+
+## 2) The Waiting Game
+
+### Resolution speed by service category
+
+```{=html}
+<iframe src="assets/category_resolution_stats.html" width="100%" height="620" style="border:0;" loading="lazy"></iframe>
+```
+
+### Resolution-time distributions
+
+```{=html}
+<iframe src="assets/category_resolution_distribution.html" width="100%" height="620" style="border:0;" loading="lazy"></iframe>
+```
+
+The primary completion-speed metric is the median closure time; the 90th percentile shows slower-tail behavior. Unresolved requests are excluded from completion-time percentiles and reported separately.
+
+Across all completed requests, the median closure time was **2.79 days** and the 90th percentile was **15.71 days**.
+
+## 3) Unequal Service?
+
+### Cluster performance map (median closure time)
+
+```{=html}
+<iframe src="assets/cluster_median_map.html" width="100%" height="760" style="border:0;" loading="lazy"></iframe>
+```
+
+Hover text reports cluster name, total requests, completed requests used in percentile calculations, median closure time, 90th-percentile closure time, and unresolved share.
+
+### Case-mix-adjusted comparison
+
+```{=html}
+<iframe src="assets/case_mix_adjusted.html" width="100%" height="560" style="border:0;" loading="lazy"></iframe>
+```
+
+This adjusted view standardizes each cluster's within-7-day completion rate using citywide service-category weights. It is a compositional adjustment, not a causal estimate.
+
+Raw cluster medians should be interpreted with care: differences can reflect service mix, reporting behavior, and request complexity as well as operational performance.

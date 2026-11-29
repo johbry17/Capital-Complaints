@@ -1,0 +1,40 @@
+cluster_name,cluster_label,standardized_within_7d_rate,city_mix_baseline_rate,standardized_rate_gap,categories_used
+Cluster 36,"Cluster 36: Woodland/Fort Stanton, Garfield Heights, Knox Hill",0.6736970987251949,0.6136198041852957,0.06007729453989915,8
+Cluster 37,"Cluster 37: Sheridan, Barry Farm, Buena Vista",0.7239412443953035,0.6734743074540831,0.050466936941220265,12
+Cluster 7,"Cluster 7: Shaw, Logan Circle",0.719012933737206,0.6734743074540832,0.045538626283122836,12
+Cluster 32,"Cluster 32: River Terrace, Benning, Greenway, Dupont Park",0.7224688205109917,0.6769508719080874,0.045517948602904305,13
+Cluster 34,"Cluster 34: Twining, Fairlawn, Randle Highlands, Penn Branch, Fort Davis Park, Fort Dupont",0.7193095325801148,0.6769508719080874,0.04235866067202732,13
+Cluster 6,"Cluster 6: Dupont Circle, Connecticut Avenue/K Street",0.7153328188495838,0.6745117500983757,0.04082106875120805,13
+Cluster 45,"Cluster 45: National Mall, Potomac River",0.6119377054383917,0.5717546712263257,0.04018303421206598,8
+Cluster 8,"Cluster 8: Downtown, Chinatown, Penn Quarters, Mount Vernon Square, North Capitol Street",0.7139063058813171,0.6747582320179262,0.03914807386339096,14
+Cluster 38,"Cluster 38: Douglas, Shipley Terrace",0.6485838248063472,0.6136198041852958,0.03496402062105152,8
+Cluster 30,"Cluster 30: Mayfair, Hillbrook, Mahaning Heights",0.7028216445894221,0.6680453608793759,0.03477628371004613,11
+Cluster 39,"Cluster 39: Congress Heights, Bellevue, Washington Highlands",0.7101272627929494,0.677249333113957,0.03287792967899238,14
+Cluster 31,"Cluster 31: Deanwood, Burrville, Grant Park, Lincoln Heights, Fairmont Heights",0.7087480809641313,0.6769508719080876,0.031797209056043926,13
+Cluster 28,Cluster 28: Historic Anacostia,0.6776529638186732,0.6479398150925161,0.029713148726157105,10
+Cluster 27,"Cluster 27: Near Southeast, Navy Yard",0.6972163060278409,0.6699290081213599,0.02728729790648103,11
+Cluster 1,"Cluster 1: Kalorama Heights, Adams Morgan, Lanier Heights",0.6988003067868812,0.6734743074540832,0.025325999332797784,12
+Cluster 5,"Cluster 5: West End, Foggy Bottom, GWU",0.6876272928550441,0.66992900812136,0.017698284733684292,11
+Cluster 33,"Cluster 33: Capitol View, Marshall Heights, Benning Heights",0.693027550320611,0.6769508719080874,0.016076678412523585,13
+Cluster 25,"Cluster 25: Union Station, Stanton Park, Kingman Park",0.6943279170158201,0.6782867757582496,0.016041141257570404,15
+Cluster 9,"Cluster 9: Southwest Employment Area, Southwest/Waterfront, Fort McNair, Buzzard Point",0.68272828753021,0.6701754900409103,0.012552797489299737,12
+Cluster 21,"Cluster 21: Edgewood, Bloomingdale, Truxton Circle, Eckington",0.6873411550257682,0.6779883145523801,0.0093528404733881,14
+Cluster 35,"Cluster 35: Fairfax Village, Naylor Gardens, Hillcrest, Summit Park",0.6385480898104074,0.6306115082521074,0.007936581558300015,10
+Cluster 23,"Cluster 23: Ivy City, Arboretum, Trinidad, Carver Langston",0.6848648289786198,0.6779883145523801,0.0068765144262394745,14
+Cluster 2,"Cluster 2: Columbia Heights, Mt. Pleasant, Pleasant Plains, Park View",0.6801979784235546,0.6782867757582497,0.0019112026653049004,15
+Cluster 26,"Cluster 26: Capitol Hill, Lincoln Park",0.679572413222124,0.6782867757582497,0.0012856374638744034,15
+Cluster 3,"Cluster 3: Howard University, Le Droit Park, Cardozo/Shaw",0.6728760606382527,0.6734743074540831,-0.000598246815830635,12
+Cluster 12,"Cluster 12: North Cleveland Park, Forest Hills, Van Ness",0.6299694414658561,0.6325638903728105,-0.0025944489069542115,10
+Cluster 15,"Cluster 15: Cleveland Park, Woodley Park, Massachusetts Avenue Heights, Woodland-Normanstone Terrace",0.6227414803153771,0.6289201671818697,-0.006178686866492642,11
+Cluster 14,"Cluster 14: Cathedral Heights, McLean Gardens, Glover Park",0.6563321971552463,0.6699290081213599,-0.013596810966113716,11
+Cluster 18,"Cluster 18: Brightwood Park, Crestwood, Petworth",0.6595644104613482,0.6782867757582496,-0.018722365296901498,15
+Cluster 22,"Cluster 22: Brookland, Brentwood, Langdon",0.6575414813210717,0.6782867757582497,-0.020745294437177896,15
+Cluster 24,"Cluster 24: Woodridge, Fort Lincoln, Gateway",0.6493854956795106,0.6715219253333802,-0.022136429653869524,12
+Cluster 4,"Cluster 4: Georgetown, Burleith/Hillandale",0.6490569812860025,0.6734743074540832,-0.02441732616808063,12
+Cluster 11,"Cluster 11: Friendship Heights, American University Park, Tenleytown",0.6478830559085627,0.6734743074540832,-0.025591251545520513,12
+Cluster 20,"Cluster 20: North Michigan Park, Michigan Park, University Heights",0.6477749036241613,0.6769508719080872,-0.02917596828392614,13
+Cluster 19,"Cluster 19: Lamont Riggs, Queens Chapel, Fort Totten, Pleasant Hill",0.6401747841105414,0.6769508719080873,-0.036776087797546,13
+Cluster 13,"Cluster 13: Spring Valley, Palisades, Wesley Heights, Foxhall Crescent, Foxhall Village, Georgetown Reservoir",0.63077964364446,0.6734743074540831,-0.04269466380962311,12
+Cluster 17,"Cluster 17: Takoma, Brightwood, Manor Park",0.6304822752521355,0.6769508719080874,-0.04646859665595204,13
+Cluster 10,"Cluster 10: Hawthorne, Barnaby Woods, Chevy Chase",0.6179469258946115,0.6737727686599526,-0.055825842765341034,13
+Cluster 16,"Cluster 16: Colonial Village, Shepherd Park, North Portal Estates",0.5688649122570838,0.6306115082521074,-0.061746595995023676,10

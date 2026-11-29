@@ -1,0 +1,48 @@
+cluster_name,cluster_label,total_requests,completed_requests,unresolved_requests,pct_unresolved,median_resolution_days,p90_resolution_days,meets_sample_threshold
+Cluster 25,"Cluster 25: Union Station, Stanton Park, Kingman Park",36140,34883,1257,3.48,2.801296296296296,16.27207870370369,True
+Cluster 2,"Cluster 2: Columbia Heights, Mt. Pleasant, Pleasant Plains, Park View",34067,32800,1267,3.72,2.8768518518518515,14.902570601851853,True
+Cluster 18,"Cluster 18: Brightwood Park, Crestwood, Petworth",32714,31741,973,2.97,3.5806134259259257,16.60451388888889,True
+Cluster 26,"Cluster 26: Capitol Hill, Lincoln Park",28330,27325,1005,3.55,3.943564814814815,18.207261574074085,True
+Cluster 21,"Cluster 21: Edgewood, Bloomingdale, Truxton Circle, Eckington",24150,23322,828,3.43,2.560225694444444,14.711214120370371,True
+Cluster 17,"Cluster 17: Takoma, Brightwood, Manor Park",15310,14740,570,3.72,3.783859953703704,17.357619212962963,True
+Cluster 6,"Cluster 6: Dupont Circle, Connecticut Avenue/K Street",13387,12836,551,4.12,1.7599189814814815,17.952065972222222,True
+Cluster 34,"Cluster 34: Twining, Fairlawn, Randle Highlands, Penn Branch, Fort Davis Park, Fort Dupont",12730,12363,367,2.88,3.0065509259259255,13.869354166666668,True
+Cluster 22,"Cluster 22: Brookland, Brentwood, Langdon",12658,12197,461,3.64,4.036145833333333,15.88288194444444,True
+Cluster 7,"Cluster 7: Shaw, Logan Circle",12075,11567,508,4.21,2.1837962962962965,15.574407407407406,True
+Cluster 39,"Cluster 39: Congress Heights, Bellevue, Washington Highlands",11853,11513,340,2.87,2.9751157407407405,13.710608796296297,True
+Cluster 11,"Cluster 11: Friendship Heights, American University Park, Tenleytown",11697,11142,555,4.74,5.624780092592593,16.73928587962962,True
+Cluster 23,"Cluster 23: Ivy City, Arboretum, Trinidad, Carver Langston",11682,11271,411,3.52,1.9172800925925928,14.00023148148148,True
+Cluster 33,"Cluster 33: Capitol View, Marshall Heights, Benning Heights",10663,10299,364,3.41,3.636296296296296,14.114236111111115,True
+Cluster 31,"Cluster 31: Deanwood, Burrville, Grant Park, Lincoln Heights, Fairmont Heights",10485,10175,310,2.96,2.179085648148148,13.779956018518522,True
+Cluster 4,"Cluster 4: Georgetown, Burleith/Hillandale",10370,9978,392,3.78,2.8228645833333332,19.136194444444453,True
+Cluster 43,Cluster 43: Saint Elizabeths,10101,10087,14,0.14,0.0,0.0,True
+Cluster 3,"Cluster 3: Howard University, Le Droit Park, Cardozo/Shaw",10075,9720,355,3.52,2.7160127314814813,17.054113425925927,True
+Cluster 10,"Cluster 10: Hawthorne, Barnaby Woods, Chevy Chase",9962,9524,438,4.4,5.975005787037036,17.91354166666667,True
+Cluster 19,"Cluster 19: Lamont Riggs, Queens Chapel, Fort Totten, Pleasant Hill",9857,9500,357,3.62,3.1331944444444444,15.947497685185185,True
+Cluster 1,"Cluster 1: Kalorama Heights, Adams Morgan, Lanier Heights",9804,9330,474,4.83,1.2922453703703702,14.93583101851852,True
+Cluster 20,"Cluster 20: North Michigan Park, Michigan Park, University Heights",9247,8892,355,3.84,4.800648148148149,16.907934027777777,True
+Cluster 13,"Cluster 13: Spring Valley, Palisades, Wesley Heights, Foxhall Crescent, Foxhall Village, Georgetown Reservoir",8489,8182,307,3.62,5.199658564814815,19.713615740740742,True
+Cluster 9,"Cluster 9: Southwest Employment Area, Southwest/Waterfront, Fort McNair, Buzzard Point",8127,7891,236,2.9,0.10972222222222222,10.189293981481482,True
+Cluster 8,"Cluster 8: Downtown, Chinatown, Penn Quarters, Mount Vernon Square, North Capitol Street",8082,7667,415,5.13,0.20984953703703704,14.1229675925926,True
+Cluster 32,"Cluster 32: River Terrace, Benning, Greenway, Dupont Park",7251,6970,281,3.88,2.0277314814814815,12.967745370370373,True
+Cluster 15,"Cluster 15: Cleveland Park, Woodley Park, Massachusetts Avenue Heights, Woodland-Normanstone Terrace",6485,6189,296,4.56,3.8030324074074073,16.54495833333332,True
+Cluster 14,"Cluster 14: Cathedral Heights, McLean Gardens, Glover Park",6447,6185,262,4.06,2.530902777777778,13.616946759259271,True
+Cluster 24,"Cluster 24: Woodridge, Fort Lincoln, Gateway",5268,5083,185,3.51,4.061678240740741,15.721178240740743,True
+Cluster 30,"Cluster 30: Mayfair, Hillbrook, Mahaning Heights",4927,4801,126,2.56,1.2198726851851853,10.943668981481482,True
+Cluster 27,"Cluster 27: Near Southeast, Navy Yard",4504,4416,88,1.95,0.07284143518518518,7.776059027777778,True
+Cluster 16,"Cluster 16: Colonial Village, Shepherd Park, North Portal Estates",4479,4276,203,4.53,5.455011574074074,20.35572337962963,True
+Cluster 12,"Cluster 12: North Cleveland Park, Forest Hills, Van Ness",4365,4166,199,4.56,3.8286284722222224,16.120474537037037,True
+Cluster 38,"Cluster 38: Douglas, Shipley Terrace",4005,3896,109,2.72,2.861701388888889,11.880601851851853,True
+Cluster 5,"Cluster 5: West End, Foggy Bottom, GWU",3477,3372,105,3.02,0.6830555555555555,16.739611111111113,True
+Cluster 28,Cluster 28: Historic Anacostia,3190,3107,83,2.6,1.7537152777777776,13.903381944444444,True
+Cluster 37,"Cluster 37: Sheridan, Barry Farm, Buena Vista",3119,3042,77,2.47,1.9955324074074074,12.711040509259265,True
+Cluster 45,"Cluster 45: National Mall, Potomac River",3096,3026,70,2.26,0.024288194444444446,6.906984953703704,True
+Cluster 35,"Cluster 35: Fairfax Village, Naylor Gardens, Hillcrest, Summit Park",3053,2943,110,3.6,4.095740740740741,14.852932870370374,True
+Cluster 36,"Cluster 36: Woodland/Fort Stanton, Garfield Heights, Knox Hill",1901,1837,64,3.37,1.8486805555555554,13.666430555555555,True
+Cluster 29,"Cluster 29: Eastland Gardens, Kenilworth",1002,949,53,5.29,2.9997453703703703,14.973611111111111,True
+Cluster 40,Cluster 40: Walter Reed,866,826,40,4.62,0.11188078703703702,5.534797453703703,True
+Cluster 44,Cluster 44: Joint Base Anacostia-Bolling,606,597,9,1.49,0.0,6.181935185185178,True
+Cluster 46,"Cluster 46: Arboretum, Anacostia River",212,205,7,3.3,0.002662037037037037,6.584694444444436,True
+Cluster 41,Cluster 41: Rock Creek Park,186,183,3,1.61,0.1296064814814815,6.52195370370371,True
+Unmatched,Unmatched,55,54,1,1.82,0.1813425925925926,1.3909050925925928,False
+Cluster 42,Cluster 42: Observatory Circle,13,13,0,0.0,4.684768518518518,160.7644050925927,False

@@ -1,0 +1,50 @@
+{
+  "check_1": [
+    {
+      "raw_row_count": 440562,
+      "raw_distinct_objectid": 440562,
+      "raw_distinct_servicerequestid": 440562
+    }
+  ],
+  "check_2": [
+    {
+      "analytical_rows": 440562,
+      "analytical_distinct_servicerequestid": 440562
+    }
+  ],
+  "check_3": [
+    {
+      "missing_adddate": 0,
+      "missing_service_category": 22865,
+      "missing_service_code_description": 0,
+      "missing_projected_coordinates": 0,
+      "missing_latlon": 0
+    }
+  ],
+  "check_4": [
+    {
+      "negative_duration_records": 0,
+      "due_before_adddate_records": 0
+    }
+  ],
+  "check_5": [
+    {
+      "total_requests": 440562,
+      "unresolved_requests": 15481,
+      "pct_unresolved": 3.51,
+      "completed_requests": 425081
+    }
+  ],
+  "check_6": [
+    {
+      "cluster_assigned_requests": 440507,
+      "unmatched_cluster_requests": 55,
+      "pct_unmatched": 0.012
+    }
+  ],
+  "check_7": [
+    {
+      "matched_cluster_count": 46
+    }
+  ]
+}

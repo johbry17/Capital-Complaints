@@ -1,0 +1,10 @@
+{
+  "source_count": 440600,
+  "raw_rows": 440562,
+  "analytical_rows": 440562,
+  "matched_clusters": 440507,
+  "unmatched_clusters": 55,
+  "invalid_xy": 0,
+  "service_crs": 26985,
+  "cluster_crs": 26985
+}

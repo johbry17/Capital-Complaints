@@ -1,0 +1,35 @@
+---
+title: "Data"
+---
+
+## Sources
+
+1. DC GIS ArcGIS REST: **All Service Requests - 2025**  
+   https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/18
+2. DC GIS ArcGIS REST: **Neighborhood Clusters**  
+   https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/17
+
+## Attribution and license
+
+DC government source data are used with source attribution. Written project content is licensed under CC BY 4.0 in this repository.
+
+## Geographic units
+
+This publication uses **neighborhood clusters** (stable planning/reporting units), not official neighborhood boundaries.
+
+## Key fields used
+
+- Request identifiers: `SERVICEREQUESTID`, `OBJECTID`.
+- Service descriptors: `SERVICETYPECODEDESCRIPTION`, `SERVICECODEDESCRIPTION`.
+- Dates: `ADDDATE`, `RESOLUTIONDATE`, `SERVICEDUEDATE`, `SERVICEORDERDATE`.
+- Status fields: `SERVICEORDERSTATUS`, `STATUS_CODE`.
+- Coordinates: `XCOORD`, `YCOORD`, `LATITUDE`, `LONGITUDE`.
+- Geography: neighborhood cluster name and label from cluster polygons.
+
+## Data quality notes
+
+- Missing and invalid coordinates are tracked and reported.
+- Open requests at period end are retained as unresolved/right-censored observations.
+- Requests with negative date differences are flagged and excluded from completion-time percentiles.
+- Spatially unmatched requests are retained and reported as unmatched.
+- Service due dates are nearly complete in 2025 records (440,548 of 440,562 deduplicated requests).
