@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - reports/index.qmd
+    - reports/analysis.qmd
+    - reports/data.qmd
+    - reports/methods.qmd
+
+website:
+  title: "Capital Complaints"
+  navbar:
+    left:
+      - href: reports/index.qmd
+        text: Overview
+      - href: reports/analysis.qmd
+        text: Analysis
+      - href: reports/data.qmd
+        text: Data
+      - href: reports/methods.qmd
+        text: Methods
+    right:
+      - icon: github
+        href: https://github.com/johbry17/Capital-Complaints
+  page-footer:
+    left: "Data source: DC GIS 311 service requests and neighborhood clusters"
+    right: "Publication license: CC BY 4.0"
+
+format:
+  html:
+    theme:
+      light: [cosmo, reports/themes/observatory-light.scss]
+      dark: [darkly, reports/themes/observatory-dark.scss]
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    embed-resources: false
+    smooth-scroll: true
+
+execute:
+  enabled: false
