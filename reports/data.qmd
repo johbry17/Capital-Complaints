@@ -1,35 +1,61 @@
----
+﻿---
 title: "Data"
 ---
 
 ## Sources
 
-1. DC GIS ArcGIS REST: **All Service Requests - 2025**  
-   https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/18
-2. DC GIS ArcGIS REST: **Neighborhood Clusters**  
-   https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/17
+| Source | Description | URL |
+|--------|-------------|-----|
+| DC GIS ArcGIS REST | Service Requests layer (calendar year 2025) | [FeatureServer/18](https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/18) |
+| DC GIS ArcGIS REST | Neighborhood Clusters layer | [MapServer/17](https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/17) |
 
-## Attribution and license
+## Observation period
 
-DC government source data are used with source attribution. Written project content is licensed under CC BY 4.0 in this repository.
+Calendar year 2025: **2025-01-01 00:00:00 UTC** (inclusive) through **2026-01-01 00:00:00 UTC** (exclusive). ArcGIS `esriFieldTypeDate` values are stored as UTC Unix milliseconds; the filter is applied in UTC.
+
+## Unit of analysis
+
+Deduplicated 311 service requests. Where the source layer contains multiple records with the same `SERVICEREQUESTID`, the record with the highest `OBJECTID` is retained. The current extract has no within-window duplicates.
 
 ## Geographic units
 
-This publication uses **neighborhood clusters** (stable planning/reporting units), not official neighborhood boundaries.
+Analyses use **DC neighborhood clusters** — the city''s official planning and reporting units. Clusters are not official neighborhood boundaries and do not map one-to-one with common neighborhood names. Each cluster covers several named neighborhoods; the cluster label in this publication combines the cluster identifier with the neighborhoods it contains.
 
-## Key fields used
+## Key fields
 
-- Request identifiers: `SERVICEREQUESTID`, `OBJECTID`.
-- Service descriptors: `SERVICETYPECODEDESCRIPTION`, `SERVICECODEDESCRIPTION`.
-- Dates: `ADDDATE`, `RESOLUTIONDATE`, `SERVICEDUEDATE`, `SERVICEORDERDATE`.
-- Status fields: `SERVICEORDERSTATUS`, `STATUS_CODE`.
-- Coordinates: `XCOORD`, `YCOORD`, `LATITUDE`, `LONGITUDE`.
-- Geography: neighborhood cluster name and label from cluster polygons.
+| Field | Description |
+|-------|-------------|
+| `SERVICEREQUESTID` | Primary business identifier for the request |
+| `OBJECTID` | ArcGIS internal row identifier (used for deduplication) |
+| `SERVICETYPECODEDESCRIPTION` | Service category (agency-level grouping) |
+| `SERVICECODEDESCRIPTION` | Problem type (specific request type within category) |
+| `ADDDATE` | Timestamp when the request was created (UTC) |
+| `RESOLUTIONDATE` | Timestamp when the request was administratively closed (UTC) |
+| `SERVICEORDERSTATUS` / `STATUS_CODE` | Closure status codes |
+| `XCOORD` / `YCOORD` | Projected coordinates (EPSG:26985, DC State Plane NAD83) |
+| `LATITUDE` / `LONGITUDE` | Geographic coordinates (WGS84) |
 
-## Data quality notes
+## Category normalization
 
-- Missing and invalid coordinates are tracked and reported.
-- Open requests at period end are retained as unresolved/right-censored observations.
-- Requests with negative date differences are flagged and excluded from completion-time percentiles.
-- Spatially unmatched requests are retained and reported as unmatched.
-- Service due dates are nearly complete in 2025 records (440,548 of 440,562 deduplicated requests).
+The source data contains a persistent typographical variant in the SWMA agency label: `SWMA- Solid Waste Management Admistration` (missing "ni"). This variant and the correctly spelled label refer to the same agency. The typo affects approximately 174,000 records (39.6% of the total); the remaining 56,000 SWMA records carry the correct spelling. Both are normalized to `SWMA- Solid Waste Management Administration` before analysis. Raw source values are preserved in the staging database table.
+
+## Data quality
+
+| Issue | Count | Notes |
+|-------|-------|-------|
+| Missing service category | 22,865 (5.2%) | `SERVICETYPECODEDESCRIPTION` is null; labeled "Unclassified" in charts |
+| Unresolved at period end | 15,481 (3.51%) | Resolution date null or after Dec 31; treated as right-censored |
+| Negative resolution durations | 0 | No records with `RESOLUTIONDATE < ADDDATE` |
+| Spatially unmatched | 55 (0.012%) | No valid cluster assignment; retained with null cluster |
+| Missing coordinates | 0 | All records have valid XY coordinates |
+
+## Source limitations
+
+- Administrative closure does not confirm that the underlying problem was resolved or the work was completed.
+- Request volume reflects reported demand, not necessarily unmet need or the prevalence of a problem.
+- The `EDITED` field (intended to record the last modification timestamp) is null for all records in this extract, limiting deduplication to `OBJECTID` ordering.
+- The source data includes several source-data typographical inconsistencies beyond SWMA (`Urban Forrestry` for Urban Forestry; `Toa-` prefix inconsistency). Raw labels are preserved in staging; a subset are normalized for display only.
+
+## Attribution and licensing
+
+DC government source data are used with attribution under DC Open Data terms. Written analysis and visualizations in this repository are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source code is licensed under [MIT](https://opensource.org/licenses/MIT).

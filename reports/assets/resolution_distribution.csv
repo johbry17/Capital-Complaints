@@ -59,18 +59,12 @@ SNOW,1-2 days,9
 SNOW,14-29 days,11
 SNOW,3-6 days,20
 SNOW,7-13 days,30
-SWMA- Solid Waste Management Administration,<1 day,2637
-SWMA- Solid Waste Management Administration,1-2 days,6926
-SWMA- Solid Waste Management Administration,14-29 days,11276
-SWMA- Solid Waste Management Administration,3-6 days,15197
-SWMA- Solid Waste Management Administration,30+ days,2547
-SWMA- Solid Waste Management Administration,7-13 days,15762
-SWMA- Solid Waste Management Admistration,<1 day,21043
-SWMA- Solid Waste Management Admistration,1-2 days,31326
-SWMA- Solid Waste Management Admistration,14-29 days,18376
-SWMA- Solid Waste Management Admistration,3-6 days,52364
-SWMA- Solid Waste Management Admistration,30+ days,4858
-SWMA- Solid Waste Management Admistration,7-13 days,42972
+SWMA- Solid Waste Management Administration,<1 day,23680
+SWMA- Solid Waste Management Administration,1-2 days,38252
+SWMA- Solid Waste Management Administration,14-29 days,29652
+SWMA- Solid Waste Management Administration,3-6 days,67561
+SWMA- Solid Waste Management Administration,30+ days,7405
+SWMA- Solid Waste Management Administration,7-13 days,58734
 Toa- Trans Sys Mnt,<1 day,7140
 Toa- Trans Sys Mnt,1-2 days,1245
 Toa- Trans Sys Mnt,14-29 days,157

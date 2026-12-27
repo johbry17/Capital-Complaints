@@ -1,5 +1,7 @@
 -- Capital Complaints validation checks
 -- Run after loading staging and analytics tables.
+-- Checks are ordered: completeness → uniqueness → missing fields →
+--   date validity → resolution status → spatial coverage → standardization.
 
 -- 1) Raw extraction completeness and uniqueness
 SELECT
@@ -53,3 +55,30 @@ SELECT
     COUNT(DISTINCT cluster_name) AS matched_cluster_count
 FROM analytics.service_requests_2025
 WHERE cluster_name IS NOT NULL;
+
+-- 8) Case-mix standardization weight coverage
+-- Verifies that the covered_city_weight column is close to 1.0 for well-supported
+-- clusters. Low coverage (< 0.70) suggests many qualifying categories are missing
+-- and the standardized rate should be interpreted cautiously.
+SELECT
+    MIN(covered_city_weight)  AS min_covered_weight,
+    MAX(covered_city_weight)  AS max_covered_weight,
+    ROUND(AVG(covered_city_weight)::NUMERIC, 4) AS avg_covered_weight,
+    COUNT(*) FILTER (WHERE covered_city_weight < 0.70) AS clusters_low_coverage,
+    COUNT(*) AS total_clusters_in_case_mix
+FROM analytics.v_analysis3_case_mix_adjusted;
+
+-- 9) SWMA normalization check: the typo variant should not appear in analytics
+SELECT
+    COUNT(*) AS typo_variant_count
+FROM analytics.service_requests_2025
+WHERE servicetypecodedescription = 'SWMA- Solid Waste Management Admistration';
+
+-- 10) Category normalization: distinct categories with their counts
+SELECT
+    COALESCE(servicetypecodedescription, 'NULL/Unknown') AS service_category,
+    COUNT(*) AS request_count
+FROM analytics.service_requests_2025
+GROUP BY COALESCE(servicetypecodedescription, 'NULL/Unknown')
+ORDER BY request_count DESC
+LIMIT 20;

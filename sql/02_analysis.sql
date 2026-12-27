@@ -1,6 +1,8 @@
 -- Capital Complaints core analytical SQL
--- Observation period: 2025-01-01 through 2025-12-31.
--- Population: deduplicated requests in analytics.service_requests_2025.
+-- Observation period: 2025-01-01 through 2025-12-31 (half-open [OBS_START, OBS_END)).
+-- Population: deduplicated, category-normalized requests in analytics.service_requests_2025.
+-- Category normalization: SWMA typo ("Admistration") corrected to "Administration" in Python
+--   before loading; staging.raw_service_requests_2025 preserves the original source values.
 
 -- Shared filtered base: unresolved requests are excluded from resolution-time
 -- percentile calculations but retained for unresolved-rate denominators.
@@ -46,6 +48,11 @@ ORDER BY request_count DESC
 LIMIT 25;
 
 CREATE OR REPLACE VIEW analytics.v_analysis1_cluster_volume AS
+-- Supplementary: total request volume by neighborhood cluster.
+-- Not used in the current publication (request volume is not a population-adjusted
+-- measure and cannot be presented as evidence of unequal service).
+-- Retained for exploratory use; may be promoted to the publication
+-- if paired with population-denominator data.
 SELECT
     COALESCE(cluster_name, 'Unmatched') AS cluster_name,
     COALESCE(cluster_label, 'Unmatched') AS cluster_label,
@@ -125,20 +132,41 @@ SELECT
 FROM cluster_summary
 ORDER BY total_requests DESC;
 
--- Simple case-mix-adjusted comparison:
--- Standardized "resolved within threshold" rates by applying citywide category weights.
+-- Case-mix-adjusted comparison (direct standardization):
+-- Estimates each cluster's within-7-day completion rate standardized to the
+-- citywide service-category composition. The city weights are computed only
+-- over non-null categories with >= 500 requests citywide; they sum to 1.0 within
+-- that qualifying set. Because not every cluster has sufficient observations for
+-- every qualifying category, the final rates are renormalized by the sum of
+-- matched weights — equivalent to computing a weighted average over only the
+-- categories a cluster can support. This makes the standardized rate and gap
+-- comparable across clusters regardless of how many qualifying categories each
+-- cluster covers.
+--
+-- Interpretation: standardized_rate_gap is the estimated difference (in
+-- percentage points) between the cluster's composition-adjusted within-7-day
+-- completion rate and the citywide rate computed over the same qualifying
+-- categories. Positive = faster than city average; negative = slower. This is
+-- a descriptive, compositional comparison — not a causal or equity finding.
 CREATE OR REPLACE VIEW analytics.v_analysis3_case_mix_adjusted AS
 WITH params AS (
     SELECT 7.0::DOUBLE PRECISION AS threshold_days
 ),
+-- City weights: qualifying non-null categories (>= 500 requests). NULL category
+-- is excluded because it cannot match any cluster record via equality join.
+-- Weights sum to 1.0 within qualifying categories.
 city_weights AS (
     SELECT
         servicetypecodedescription AS service_category,
         COUNT(*)::DOUBLE PRECISION / SUM(COUNT(*)) OVER () AS city_weight
     FROM analytics.v_requests_base
+    WHERE servicetypecodedescription IS NOT NULL
     GROUP BY servicetypecodedescription
     HAVING COUNT(*) >= 500
 ),
+-- Per-cluster, per-category completion rates.
+-- Only categories with >= 30 completed requests in a cluster contribute;
+-- this guards against unstable rates from very small samples.
 cluster_rates AS (
     SELECT
         cluster_name,
@@ -158,9 +186,11 @@ cluster_rates AS (
             END
         ) AS resolved_within_threshold_rate
     FROM analytics.v_requests_base
+    WHERE servicetypecodedescription IS NOT NULL
     GROUP BY cluster_name, cluster_label, servicetypecodedescription
     HAVING COUNT(*) FILTER (WHERE NOT unresolved_at_period_end) >= 30
 ),
+-- Citywide rate per qualifying category (same eligible population as cluster_rates).
 city_baseline AS (
     SELECT
         servicetypecodedescription AS service_category,
@@ -177,15 +207,22 @@ city_baseline AS (
             END
         ) AS city_rate
     FROM analytics.v_requests_base
+    WHERE servicetypecodedescription IS NOT NULL
     GROUP BY servicetypecodedescription
 )
 SELECT
     cr.cluster_name,
     cr.cluster_label,
-    SUM(cw.city_weight * cr.resolved_within_threshold_rate) AS standardized_within_7d_rate,
-    SUM(cw.city_weight * cb.city_rate) AS city_mix_baseline_rate,
-    SUM(cw.city_weight * (cr.resolved_within_threshold_rate - cb.city_rate)) AS standardized_rate_gap,
-    COUNT(*) AS categories_used
+    -- Renormalize by SUM(matched city weights) so the rate is a true weighted
+    -- average within the categories this cluster can support.
+    SUM(cw.city_weight * cr.resolved_within_threshold_rate)
+        / NULLIF(SUM(cw.city_weight), 0) AS standardized_within_7d_rate,
+    SUM(cw.city_weight * cb.city_rate)
+        / NULLIF(SUM(cw.city_weight), 0) AS city_mix_baseline_rate,
+    SUM(cw.city_weight * (cr.resolved_within_threshold_rate - cb.city_rate))
+        / NULLIF(SUM(cw.city_weight), 0) AS standardized_rate_gap,
+    COUNT(*)                           AS categories_used,
+    ROUND(SUM(cw.city_weight)::NUMERIC, 4) AS covered_city_weight
 FROM cluster_rates cr
 JOIN city_weights cw ON cr.service_category = cw.service_category
 JOIN city_baseline cb ON cr.service_category = cb.service_category

@@ -1,54 +1,108 @@
----
+﻿---
 title: "Methods"
 ---
 
-## Pipeline summary
+## Pipeline overview
 
-All extraction, cleaning, spatial assignment, loading, validation, and result export steps are implemented in one reproducible notebook: `notebooks/01_exploration.ipynb`.
+The complete pipeline is implemented in one reproducible notebook: `notebooks/01_exploration.ipynb`. It performs extraction, cleaning, spatial assignment, database loading, validation, and export in sequence.
 
-## Extraction and pagination
+```
+ArcGIS REST API
+  → Parquet cache (raw, UTC epoch-ms)
+  → temporal filter + category normalization
+  → deduplication
+  → GeoPandas spatial join
+  → PostgreSQL (staging + analytics schemas)
+  → SQL analytical views
+  → CSV exports + Plotly HTML charts
+```
 
-- Source API queried from ArcGIS REST.
-- `returnIdsOnly=true` first retrieves all source `OBJECTID` values.
-- Extraction then paginates in **1,000-record OBJECTID chunks** (`WHERE OBJECTID IN (...)`) to avoid large-offset query instability.
-- Completeness validated by comparing fetched row count to API `returnCountOnly`.
+## Extraction and caching
+
+The source layer is queried via ArcGIS REST using `resultOffset` pagination in 1,000-record pages, ordered by `OBJECTID ASC`. A completeness check compares the fetched row count to the API''s `returnCountOnly` response before writing the cache. Subsequent runs load from the Parquet cache when the cached source count matches the current API count; otherwise the cache is refreshed.
+
+## Temporal filter
+
+**Observation window:** `[2025-01-01 00:00:00, 2026-01-01 00:00:00)` (half-open interval, UTC).
+
+ArcGIS `esriFieldTypeDate` fields are stored and returned as UTC Unix milliseconds. The filter is applied to epoch-millisecond values converted to timezone-naive timestamps, which are effectively UTC instants. The source layer is named "All Service Requests - 2025"; the UTC midnight boundary is consistent with the layer''s own year scope.
+
+## Category normalization
+
+A persistent typographical variant in the source data (`SWMA- Solid Waste Management Admistration`, missing "ni") is corrected to `SWMA- Solid Waste Management Administration` before PostgreSQL loading. The raw source value is preserved in `staging.raw_service_requests_2025`. The normalization map is defined as a Python constant and applied via `pandas.Series.replace`.
+
+## Deduplication
+
+Records are sorted by `['servicerequestid', 'edited', 'objectid']` with `na_position='first'` (NaT edited treated as oldest), then deduplicated on `SERVICEREQUESTID` keeping the last record (highest `OBJECTID`). The `EDITED` field is entirely null in the current extract, so deduplication is effectively by `OBJECTID`. Records with null `SERVICEREQUESTID` are dropped and counted separately. The current extract contains no within-window duplicate service request IDs.
+
+## Spatial assignment
+
+Request points are projected to EPSG:26985 (DC State Plane, NAD83) — the native CRS reported by both source layers. Cluster polygons are fetched from the ArcGIS REST layer in the same CRS.
+
+Assignment uses a two-step spatial join:
+
+1. **Primary predicate (`within`):** point must be strictly inside a cluster polygon.
+2. **Fallback (`intersects`):** points not matched in step 1 — typically on shared boundaries — are tested against all polygons. Where multiple polygons match, the alphabetically first cluster name is selected deterministically.
+
+Records without valid coordinates (zero in this extract) or with no polygon match (55 records, 0.012%) are retained in the analytical table with `cluster_name = NULL`.
+
+## Outcome variable construction
+
+**`unresolved_at_period_end`:** TRUE when `resolutiondate` is null or `>= 2026-01-01 00:00:00` (resolved after the observation window). These are right-censored observations — the request was open at December 31; it may have been closed subsequently. Right censoring is a standard survival-analysis term; in this context it means the true duration is unknown, only a lower bound.
+
+**`resolution_hours` / `resolution_days`:** Computed from `ADDDATE` to `RESOLUTIONDATE` for completed requests. Set to null for unresolved records so they never appear in timing statistics.
+
+**`resolved_with_negative_duration`:** Flags records where `RESOLUTIONDATE < ADDDATE`. No such records exist in the current extract. These records would be excluded from timing percentiles but retained in denominators.
 
 ## Database design
 
-- `staging.raw_service_requests_2025`: source-preserving ingest table.
-- `staging.neighborhood_clusters`: cluster boundary attributes + geometry WKT.
-- `analytics.service_requests_2025`: deduplicated analytical table with cluster assignment and derived flags.
-
-Schema and indexes are defined in `sql/01_schema.sql`.
-
-## Cleaning and metric construction
-
-- Epoch-millisecond ArcGIS dates converted to timestamps.
-- Requests deduplicated on `SERVICEREQUESTID` (latest record retained by `EDITED`, `OBJECTID`).
-- Resolution durations computed from `ADDDATE` to `RESOLUTIONDATE`.
-- Unresolved-at-period-end indicator captures right-censored records.
-- Negative duration records are flagged and excluded from percentile timing metrics.
-
-## Spatial join
-
-- GeoPandas point-in-polygon join from request points to cluster polygons.
-- CRS inspected from metadata and harmonized before join.
-- Primary predicate: `within`; fallback edge handling with `intersects` for boundary cases.
-- Duplicate spatial matches are resolved to a single cluster and counted.
-- Unmatched requests are retained and reported.
+Schema: `staging.raw_service_requests_2025` (source-preserving ingest, pre-deduplication), `staging.neighborhood_clusters` (polygon attributes + geometry WKT), `analytics.service_requests_2025` (deduplicated, normalized, spatially assigned). Both schemas are defined in `sql/01_schema.sql`. Tables are truncated and reloaded on each run.
 
 ## Analytical SQL
 
-Three SQL analysis modules are implemented as views in `sql/02_analysis.sql`:
+Three sets of analytical views are defined in `sql/02_analysis.sql`:
 
-1. The City's Inbox.
-2. The Waiting Game.
-3. Unequal Service? (with a transparent case-mix-adjusted within-7-day comparison).
+**Analysis 1 — The City''s Inbox:**  `v_analysis1_service_category`, `v_analysis1_top_problem_types`, `v_analysis1_cluster_volume` (supplementary, not in publication).
 
-Validation checks are implemented in `sql/03_validation.sql`.
+**Analysis 2 — The Waiting Game:** `v_analysis2_resolution_by_category` (minimum 200 total requests), `v_analysis2_resolution_distribution` (completed requests only, by time bucket).
 
-## Limits
+**Analysis 3 — Unequal Service?:** `v_analysis3_cluster_performance`, `v_analysis3_case_mix_adjusted`.
 
-- Results are descriptive and observational.
-- Closure timestamps are administrative outcomes, not direct quality audits.
-- Cluster-level comparisons can reflect reporting behavior and service mix composition.
+## Case-mix standardization
+
+The `v_analysis3_case_mix_adjusted` view implements direct standardization:
+
+1. **Standard population:** citywide service-category composition (non-null categories with ≥500 requests). Weights sum to 1.0 within qualifying categories.
+2. **Cluster rates:** per-category share of completed requests closed within 7 days (minimum 30 completed requests per cluster-category cell).
+3. **Standardized rate:** sum of (city_weight × cluster_rate) / sum(matched city_weights) — renormalized by the sum of matched weights so clusters with different category support remain on the same scale.
+4. **City baseline:** same calculation applied citywide; uses the same eligible population as step 2.
+5. **Gap:** standardized_cluster_rate − city_baseline_rate, in percentage points.
+
+**What it measures:** how much faster or slower a cluster''s requests would close (at the 7-day threshold) if every cluster had the same service-category composition as the citywide average. It is a compositional comparison, not a causal estimate.
+
+**What it does not measure:** differences in request complexity within categories, geographic service-area characteristics, staffing levels, seasonal effects, or any other factor not captured by service category.
+
+**Coverage:** qualifying categories cover 92–100% of the city weight for all 37 clusters in the analysis. Clusters needing fewer than 8 qualifying categories are excluded.
+
+## Validation
+
+Validation checks in `sql/03_validation.sql` are executed after every load and exported to `reports/assets/validation_results.json`. Checks include raw extraction completeness, deduplication impact, missing fields, date validity, resolution status, spatial coverage, standardization weight coverage, and category normalization verification.
+
+## Reproduction
+
+1. Install dependencies: `pip install -r requirements.txt`
+2. Create a PostgreSQL database; configure `.env` from `.env.example`.
+3. Run `notebooks/01_exploration.ipynb` top-to-bottom. The notebook loads from the Parquet cache if valid; otherwise it extracts from the API (requires network access).
+4. Render the site: `quarto render`
+5. Open `docs/index.html`.
+
+The Parquet cache (`data/requests_2025.parquet`) and all chart assets are included in the repository to allow site rendering without re-running the notebook.
+
+## Limitations
+
+- Administrative closure timestamps are not quality audits.
+- The case-mix adjustment controls for category composition only.
+- Cluster-level comparisons may reflect reporting behavior differences, not just service delivery.
+- The `EDITED` field is fully null; deduplication cannot prefer the most recently edited version.
+- 22,865 records (5.2%) have no service category and cannot participate in the case-mix standardization.
+- Results cover the DC calendar year 2025 as defined by UTC midnight boundaries in the source layer.

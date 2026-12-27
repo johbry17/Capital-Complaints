@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Analysis – Capital Complaints</title>
+<title>analysis – Capital Complaints</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -301,7 +301,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#the-citys-inbox" id="toc-the-citys-inbox" class="nav-link active" data-scroll-target="#the-citys-inbox">1) The City’s Inbox</a></li>
+  <li><a href="#the-citys-inbox" id="toc-the-citys-inbox" class="nav-link active" data-scroll-target="#the-citys-inbox">1) The City’’s Inbox</a></li>
   <li><a href="#the-waiting-game" id="toc-the-waiting-game" class="nav-link" data-scroll-target="#the-waiting-game">2) The Waiting Game</a></li>
   <li><a href="#unequal-service" id="toc-unequal-service" class="nav-link" data-scroll-target="#unequal-service">3) Unequal Service?</a></li>
   </ul>
@@ -331,42 +331,108 @@ ul.task-list li input[type="checkbox"] {
 
 
 <section id="the-citys-inbox" class="level2">
-<h2 class="anchored" data-anchor-id="the-citys-inbox">1) The City’s Inbox</h2>
-<p>High-volume reporting is concentrated in sanitation and parking-enforcement request categories, with substantial differences in request counts across neighborhood clusters.</p>
+<h2 class="anchored" data-anchor-id="the-citys-inbox">1) The City’’s Inbox</h2>
+<p>DC’’s 311 system recorded 440,562 service requests in 2025. The distribution of what residents reported is not evenly spread across service types.</p>
 <section id="service-category-volume" class="level3">
 <h3 class="anchored" data-anchor-id="service-category-volume">Service-category volume</h3>
-<iframe src="assets/category_volume.html" width="100%" height="520" style="border:0;" loading="lazy"></iframe>
+<div class="light-content">
+<iframe src="assets/category_volume_light.html" width="100%" height="560" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<div class="dark-content">
+<iframe src="assets/category_volume_dark.html" width="100%" height="560" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<p>Solid waste management accounts for more than half of all requests — garbage collection, bulk pickup, recycling, illegal dumping, and sanitation enforcement combined. Parking enforcement is a distant second at about one in five requests. Everything else runs well behind. These two categories aren’t just the busiest; they define the shape of the city’’s administrative workload.</p>
 </section>
 <section id="most-frequent-problem-types" class="level3">
 <h3 class="anchored" data-anchor-id="most-frequent-problem-types">Most frequent problem types</h3>
-<iframe src="assets/top_problem_types.html" width="100%" height="560" style="border:0;" loading="lazy"></iframe>
+<div class="light-content">
+<iframe src="assets/top_problem_types_light.html" width="100%" height="560" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<div class="dark-content">
+<iframe src="assets/top_problem_types_dark.html" width="100%" height="560" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<p>Bulk collection alone accounts for 67,000 requests — more than the entire parking enforcement category generates in parking-permit violations. At the top of the list, the city’’s 311 workload looks like a schedule: pickup windows, collection routes, enforcement sweeps.</p>
 </section>
 </section>
 <section id="the-waiting-game" class="level2">
 <h2 class="anchored" data-anchor-id="the-waiting-game">2) The Waiting Game</h2>
-<section id="resolution-speed-by-service-category" class="level3">
-<h3 class="anchored" data-anchor-id="resolution-speed-by-service-category">Resolution speed by service category</h3>
-<iframe src="assets/category_resolution_stats.html" width="100%" height="620" style="border:0;" loading="lazy"></iframe>
+<p>Speed varies by more than an order of magnitude across service types. The aggregate median closure time of 2.79 days conceals a wide range.</p>
+<section id="resolution-speed-by-service-type" class="level3">
+<h3 class="anchored" data-anchor-id="resolution-speed-by-service-type">Resolution speed by service type</h3>
+<div class="light-content">
+<iframe src="assets/category_resolution_stats_light.html" width="100%" height="600" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<div class="dark-content">
+<iframe src="assets/category_resolution_stats_dark.html" width="100%" height="600" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<p>Parking enforcement closes in minutes at the median. The 311 call center closes instantly — many entries are informational requests logged and closed in the same transaction. At the other extreme, SIOD has a median closure time of 57 days and leaves more than half its requests unresolved at year end.</p>
+<p>The 90th percentile is a more revealing number than the median for most categories. Even parking enforcement, which closes most tickets in hours, has a 90th percentile above a day for some request types. For categories like street and bridge maintenance, the 90th percentile stretches to weeks.</p>
+<p>Bubble size encodes total request volume; color encodes the share of requests left unresolved. High-volume categories like solid waste have relatively low unresolved rates. Some lower-volume categories have both long median times and high unresolved shares — a combination that suggests either complex work, resource constraints, or both.</p>
 </section>
-<section id="resolution-time-distributions" class="level3">
-<h3 class="anchored" data-anchor-id="resolution-time-distributions">Resolution-time distributions</h3>
-<iframe src="assets/category_resolution_distribution.html" width="100%" height="620" style="border:0;" loading="lazy"></iframe>
-<p>The primary completion-speed metric is the median closure time; the 90th percentile shows slower-tail behavior. Unresolved requests are excluded from completion-time percentiles and reported separately.</p>
-<p>Across all completed requests, the median closure time was <strong>2.79 days</strong> and the 90th percentile was <strong>15.71 days</strong>.</p>
+<section id="how-resolution-time-is-distributed" class="level3">
+<h3 class="anchored" data-anchor-id="how-resolution-time-is-distributed">How resolution time is distributed</h3>
+<div class="light-content">
+<iframe src="assets/category_resolution_distribution_light.html" width="100%" height="500" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<div class="dark-content">
+<iframe src="assets/category_resolution_distribution_dark.html" width="100%" height="500" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<p>The chart normalizes each service type to show the share of its completed requests in each time bucket. This makes distributions comparable regardless of category size.</p>
+<p>311 Call Center and parking enforcement are almost entirely resolved on the same day. Solid waste management mostly closes within a week — the rhythm of scheduled collection. Street and bridge maintenance and driver and vehicle services spread across a much wider range.</p>
+<p>Across all completed requests citywide, 71.6% closed within seven days.</p>
 </section>
 </section>
 <section id="unequal-service" class="level2">
 <h2 class="anchored" data-anchor-id="unequal-service">3) Unequal Service?</h2>
-<section id="cluster-performance-map-median-closure-time" class="level3">
-<h3 class="anchored" data-anchor-id="cluster-performance-map-median-closure-time">Cluster performance map (median closure time)</h3>
-<iframe src="assets/cluster_median_map.html" width="100%" height="760" style="border:0;" loading="lazy"></iframe>
-<p>Hover text reports cluster name, total requests, completed requests used in percentile calculations, median closure time, 90th-percentile closure time, and unresolved share.</p>
+<p>The first question is whether geographic differences in median closure time exist. The second — harder — question is whether those differences reflect genuine service-delivery gaps or simply differences in what kinds of requests different neighborhoods submit.</p>
+<section id="cluster-performance-map" class="level3">
+<h3 class="anchored" data-anchor-id="cluster-performance-map">Cluster performance map</h3>
+<div class="light-content">
+<iframe src="assets/cluster_median_map_light.html" width="100%" height="760" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<div class="dark-content">
+<iframe src="assets/cluster_median_map_dark.html" width="100%" height="760" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<p>The map shows median closure time by DC neighborhood cluster. Clusters with fewer than 100 completed requests are shown without color — insufficient sample to report a stable estimate.</p>
+<p>Geographic variation exists, but interpreting raw medians is treacherous. Neighborhoods that generate more solid-waste requests will tend to show higher medians than neighborhoods that generate more parking-enforcement requests, because those two categories close at very different speeds. The mix matters as much as the speed.</p>
 </section>
-<section id="case-mix-adjusted-comparison" class="level3">
-<h3 class="anchored" data-anchor-id="case-mix-adjusted-comparison">Case-mix-adjusted comparison</h3>
-<iframe src="assets/case_mix_adjusted.html" width="100%" height="560" style="border:0;" loading="lazy"></iframe>
-<p>This adjusted view standardizes each cluster’s within-7-day completion rate using citywide service-category weights. It is a compositional adjustment, not a causal estimate.</p>
-<p>Raw cluster medians should be interpreted with care: differences can reflect service mix, reporting behavior, and request complexity as well as operational performance.</p>
+<section id="case-mix-adjusted-7-day-completion-gap" class="level3">
+<h3 class="anchored" data-anchor-id="case-mix-adjusted-7-day-completion-gap">Case-mix-adjusted 7-day completion gap</h3>
+<div class="light-content">
+<iframe src="assets/case_mix_adjusted_light.html" width="100%" height="760" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<div class="dark-content">
+<iframe src="assets/case_mix_adjusted_dark.html" width="100%" height="760" style="border:0;" loading="lazy">
+</iframe>
+</div>
+<p>This chart addresses the composition problem. Each cluster’‘s within-seven-day completion rate is standardized to the citywide service-category distribution, then compared to the city average computed over the same categories. The result — expressed in percentage points — estimates how much faster or slower a cluster’’s requests would close if every cluster had the same mix of service types.</p>
+<p>After that adjustment, the spread is real and substantial. Cluster 8 (Downtown, Chinatown) completes about 8 percentage points more of its requests within seven days than the citywide average. Cluster 16 (Colonial Village, Shepherd Park) completes about 8 points fewer. The range from fastest to slowest spans roughly 16 percentage points.</p>
+<p>The clusters at the bottom of the chart are mostly in upper Northwest DC. This is a descriptive observation, not a finding of discrimination or inequitable intent. Upper Northwest neighborhoods tend to generate more urban forestry requests — a slower-closing category — and may have request types within categories that differ from the citywide average in ways this adjustment does not fully capture.</p>
+<p>The adjusted comparison is better than the raw median, but it is still not a controlled experiment. The composition adjustment removes one source of variation; it cannot remove all of them.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Methodology note:</strong> Standardized rates are computed using direct standardization — each cluster’’s per-category completion rates are weighted by the citywide category distribution, then averaged. Only qualifying categories (≥500 citywide requests, ≥30 completed requests per cluster) contribute. Rates are renormalized by the sum of matched weights so clusters with different category support remain comparable. Weights cover 92–100% of the qualifying city distribution for all 37 clusters in the analysis.</p>
+</div>
+</div>
 
 
 </section>

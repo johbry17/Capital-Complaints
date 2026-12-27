@@ -6,5 +6,7 @@
   "unmatched_clusters": 55,
   "invalid_xy": 0,
   "service_crs": 26985,
-  "cluster_crs": 26985
+  "cluster_crs": 26985,
+  "obs_start": "2025-01-01 00:00:00",
+  "obs_end": "2026-01-01 00:00:00"
 }

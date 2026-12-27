@@ -1,44 +1,48 @@
----
+﻿---
 title: "Capital Complaints"
 subtitle: "How Quickly Does Washington, D.C., Answer the Call?"
 ---
 
-## Research question
+## What residents ask their city to do
 
-How consistently does Washington, D.C., resolve the service requests residents submit?
+A 311 request is a small transaction. Someone calls a hotline or uses an app, describes a problem — a broken streetlight, an uncollected trash bag, an illegally parked car — and the city logs it, assigns it, and presumably does something about it.
 
-This project uses District 311 records for calendar year 2025 and neighborhood-cluster geography to summarize what residents reported and how quickly requests were closed.
+Do that at scale and you have a window into how a government actually functions day to day. Not the stated priorities, not the budget lines, but the lived rhythm of hundreds of thousands of small interactions between residents and the administrative apparatus they fund and depend on.
 
-## Observation period and scope
+In 2025, Washington, D.C., logged **440,562** deduplicated 311 service requests. This project looks at all of them.
 
-- **Observation window:** 2025-01-01 through 2025-12-31.
-- **Unit of analysis:** 311 service requests.
-- **Geography:** DC neighborhood clusters (official planning/reporting units, not official neighborhood boundaries).
+## The research question
+
+> How consistently does Washington, D.C., resolve the service requests residents submit?
+
+That question unpacks into three more specific ones:
+
+1. **What** did residents report, and which agencies handled it?
+2. **How fast** were requests resolved, and what does the distribution look like by service type?
+3. **Are there geographic differences** in responsiveness, and do they hold up after accounting for the fact that different neighborhoods file different kinds of requests?
+
+## What the data show
+
+About **3.5% of requests** remained open at December 31 — a small share overall, but highly concentrated. SIOD (a niche infrastructure category) left more than half its requests unresolved. Street and bridge maintenance left one in five open.
+
+Citywide, the median closure time was **2.79 days** and the 90th percentile was **15.71 days** — a right-skewed distribution that the aggregate median flatters. Categories vary enormously: parking enforcement closes in under two hours at the median; SIOD takes two months.
+
+After controlling for each cluster's service-category composition, geographic differences in the share of requests resolved within seven days span roughly **16 percentage points** — from about 8 percentage points above the citywide average to nearly 8 below. Some of that variation is likely driven by factors this analysis cannot directly observe: request complexity within categories, service area characteristics, staffing. But the gap is real.
 
 ## What this publication shows
 
-1. **The City's Inbox:** which service categories generated the most requests and where requests were concentrated.
-2. **The Waiting Game:** median and 90th-percentile closure times by category, plus unresolved shares.
-3. **Unequal Service?:** cluster-level comparisons, including a case-mix-adjusted within-7-day comparison.
+The [Analysis](analysis.qmd) page examines the evidence:
 
-## Principal findings (2025)
+- **The City's Inbox** — request volume by category, top problem types.
+- **The Waiting Game** — how long resolution takes, by service type, with time-bucket distributions.
+- **Unequal Service?** — a map of median closure times by neighborhood cluster and a case-mix-adjusted comparison of 7-day completion rates.
 
-- The dataset contains **440,562** deduplicated 311 requests; **3.51%** remained unresolved at period end.
-- Citywide completion times were right-skewed: median **2.79 days** vs 90th percentile **15.71 days**.
-- Request volume was concentrated in sanitation and parking-enforcement categories.
-- Cluster-level median closure times varied materially, and some of that variation persisted after a simple service-mix adjustment.
+The [Data](data.qmd) page documents sources, fields, and quality issues. The [Methods](methods.qmd) page describes every step of the pipeline, including its assumptions and limits.
 
-## Key outputs
+## What this publication does not show
 
-The evidence lives on the [Analysis](analysis.qmd) page:
+A closed request is an administrative closure. It does not guarantee that the underlying problem was fixed, that the fix lasted, or that the resident was satisfied.
 
-- category and problem-type rankings,
-- resolution-time distributions,
-- an interactive choropleth of cluster-level median closure time with unresolved rates and sample counts.
+Request volume measures reported demand, not unmet need. Some neighborhoods may underreport. Some problems may never get a 311 ticket.
 
-## Important interpretation limits
-
-- Requests measure **reported demand**, not unique underlying problems.
-- Closure dates indicate administrative closure, not guaranteed real-world remediation.
-- Open requests at period end are right-censored observations.
-- Cluster comparisons are descriptive; compositional differences in request type can affect raw medians.
+The geographic analysis is descriptive. The composition adjustment removes one source of confounding, but not all. These findings do not establish that the city is systematically disadvantaging any neighborhood — only that measurable differences exist.

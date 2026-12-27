@@ -46,5 +46,101 @@
     {
       "matched_cluster_count": 46
     }
+  ],
+  "check_8": [
+    {
+      "min_covered_weight": 0.9252,
+      "max_covered_weight": 0.9974,
+      "avg_covered_weight": 0.9816,
+      "clusters_low_coverage": 0,
+      "total_clusters_in_case_mix": 37
+    }
+  ],
+  "check_9": [
+    {
+      "typo_variant_count": 0
+    }
+  ],
+  "check_10": [
+    {
+      "service_category": "SWMA- Solid Waste Management Administration",
+      "request_count": 231075
+    },
+    {
+      "service_category": "PEMA- Parking Enforcement Management Administration",
+      "request_count": 89235
+    },
+    {
+      "service_category": "NULL/Unknown",
+      "request_count": 22865
+    },
+    {
+      "service_category": "311- Call Center",
+      "request_count": 19595
+    },
+    {
+      "service_category": "Urban Forrestry",
+      "request_count": 18539
+    },
+    {
+      "service_category": "DOH- Department Of Health",
+      "request_count": 17222
+    },
+    {
+      "service_category": "Toa- Trans Sys Mnt",
+      "request_count": 9397
+    },
+    {
+      "service_category": "Toa-Street & Bridge Maintenance",
+      "request_count": 7848
+    },
+    {
+      "service_category": "Transportation Operations Administration",
+      "request_count": 7277
+    },
+    {
+      "service_category": "Driver Vehicle Services",
+      "request_count": 5124
+    },
+    {
+      "service_category": "Department of Buildings (DOB)",
+      "request_count": 3919
+    },
+    {
+      "service_category": "Department of Transportation",
+      "request_count": 2767
+    },
+    {
+      "service_category": "SIOD",
+      "request_count": 1672
+    },
+    {
+      "service_category": "Serve DC",
+      "request_count": 1529
+    },
+    {
+      "service_category": "Adjudication Services",
+      "request_count": 1083
+    },
+    {
+      "service_category": "Department of Energy and Environment",
+      "request_count": 655
+    },
+    {
+      "service_category": "Transportation Policy & Planning Administration",
+      "request_count": 487
+    },
+    {
+      "service_category": "FEMS-Smoke Alarms",
+      "request_count": 84
+    },
+    {
+      "service_category": "SNOW",
+      "request_count": 72
+    },
+    {
+      "service_category": "311- Emergencies",
+      "request_count": 58
+    }
   ]
 }

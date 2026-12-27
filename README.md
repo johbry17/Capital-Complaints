@@ -1,96 +1,116 @@
-# Capital Complaints
+﻿# Capital Complaints
 ## How Quickly Does Washington, D.C., Answer the Call?
 
-Capital Complaints is a compact PostgreSQL + SQL portfolio project using District of Columbia 311 service-request data for calendar year 2025.
+**[Overview](https://johbry17.github.io/Capital-Complaints/) · [Analysis](https://johbry17.github.io/Capital-Complaints/analysis.html) · [Data](https://johbry17.github.io/Capital-Complaints/data.html) · [Methods](https://johbry17.github.io/Capital-Complaints/methods.html)**
 
-### Research question
+---
 
-How consistently does Washington, D.C., resolve the service requests residents submit?
+A 311 request is a small transaction between a resident and their city government. At scale, 440,000 of them tell you something about how that government actually works.
 
-### Analyses
+This project examines DC 311 service requests for calendar year 2025: what residents reported, how quickly requests were resolved, and whether geographic differences in responsiveness persist after accounting for the mix of service types each neighborhood submits.
 
-1. **The City's Inbox**: request volume by service category, problem type, agency, and neighborhood cluster.
-2. **The Waiting Game**: median and 90th-percentile closure times by service category, with unresolved shares.
-3. **Unequal Service?**: cluster-level performance comparisons, including a case-mix-adjusted within-7-day completion comparison.
+---
+
+## Research question
+
+> How consistently does Washington, D.C., resolve the service requests residents submit?
+
+## Key findings
+
+- **440,562** deduplicated 311 requests in 2025; **3.51%** remained unresolved at year end.
+- Citywide median closure time: **2.79 days**; 90th percentile: **15.71 days**.
+- Solid waste management accounts for more than half of all requests.
+- Resolution speed varies by more than an order of magnitude across service types — from under two hours (parking enforcement) to 57 days (SIOD median).
+- After controlling for service-category composition, geographic differences in the 7-day completion rate span **~16 percentage points** across the 37 neighborhood clusters with sufficient data.
+
+## Principal visualizations
+
+| Light | Dark |
+|-------|------|
+| ![Service category volume](reports/assets/img/category_volume_light.png) | ![Service category volume](reports/assets/img/category_volume_dark.png) |
+| ![Case-mix adjusted](reports/assets/img/case_mix_adjusted_light.png) | ![Case-mix adjusted](reports/assets/img/case_mix_adjusted_dark.png) |
+
+---
 
 ## Data sources
 
-- DC GIS ArcGIS REST, Service Requests layer (2025): https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/18
-- DC GIS ArcGIS REST, Neighborhood Clusters layer: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/17
+| Source | Description |
+|--------|-------------|
+| [DC GIS ArcGIS REST — Service Requests 2025](https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/18) | 440,562 deduplicated 311 requests |
+| [DC GIS ArcGIS REST — Neighborhood Clusters](https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/17) | 46 official planning/reporting units |
 
-Neighborhood clusters are official planning/reporting units; they are not official neighborhood boundaries.
+Neighborhood clusters are official DC planning/reporting units, not official neighborhood boundaries.
 
 ## Stack
 
-- Python (pandas, GeoPandas, SQLAlchemy, psycopg, Plotly)
-- PostgreSQL
-- Quarto website
+- **Python:** pandas, GeoPandas, SQLAlchemy, psycopg, Plotly, kaleido
+- **PostgreSQL:** staging and analytics schemas; SQL analytical views
+- **Quarto:** four-page static website, deployed to GitHub Pages
 
 ## Repository layout
 
-```text
+```
 capital-complaints/
-├── README.md
-├── .env.example
-├── requirements.txt
-├── _quarto.yml
-├── sql/
-│   ├── 01_schema.sql
-│   ├── 02_analysis.sql
-│   └── 03_validation.sql
 ├── notebooks/
-│   └── 01_exploration.ipynb
+│   └── 01_exploration.ipynb      # End-to-end pipeline
+├── sql/
+│   ├── 01_schema.sql             # PostgreSQL schema and indexes
+│   ├── 02_analysis.sql           # Analytical views
+│   └── 03_validation.sql         # Validation checks
+├── reports/
+│   ├── index.qmd                 # Overview
+│   ├── analysis.qmd              # Analysis
+│   ├── data.qmd                  # Data documentation
+│   ├── methods.qmd               # Methods
+│   ├── assets/                   # Chart HTML exports + CSVs + PNGs
+│   │   └── img/                  # Static image exports (light + dark)
+│   └── themes/                   # SCSS themes (Observatory light/dark)
 ├── data/
-│   └── .gitkeep
-└── reports/
-    ├── index.qmd
-    ├── analysis.qmd
-    ├── data.qmd
-    ├── methods.qmd
-    └── assets/
+│   ├── requests_2025.parquet     # Cached raw extract
+│   └── requests_2025_meta.json   # Cache metadata
+├── _quarto.yml
+├── requirements.txt
+└── .env.example
 ```
 
-## Setup
+## Reproduction
 
-1. Create and activate a Python environment.
+1. Clone the repository.
 2. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-3. Create a PostgreSQL database (for example: `capital_complaints`).
-4. Configure `.env` at project root:
-   ```text
+3. Create a PostgreSQL database (e.g., `capital-complaints`).
+4. Configure `.env` from `.env.example`:
+   ```
    DB_HOST=localhost
    DB_PORT=5432
    DB_NAME=capital-complaints
    DB_USER=your_username
    DB_PASSWORD=your_password
    ```
-
-## Reproducible execution
-
-1. Run the notebook top-to-bottom:
-   - `notebooks/01_exploration.ipynb`
-2. The notebook will:
-   - extract and paginate API records,
-   - inspect and clean fields,
-   - run the neighborhood-cluster spatial join in GeoPandas,
-   - load staging and analytical tables to PostgreSQL,
-   - run SQL analysis and validation scripts,
-   - export compact outputs and Plotly HTML artifacts to `reports/assets/`.
-3. Render the Quarto site:
+5. Run the notebook top-to-bottom:
+   ```
+   notebooks/01_exploration.ipynb
+   ```
+   The notebook loads from `data/requests_2025.parquet` if the cache is current; otherwise it extracts from the ArcGIS API (requires network access and ~440K record pagination).
+6. Render the site:
    ```bash
    quarto render
    ```
-4. Open `docs/index.html`.
+7. Open `docs/index.html`.
+
+The Parquet cache and all chart assets are included in the repository. The site can be re-rendered without re-running the notebook.
 
 ## Methodological notes
 
-- Unresolved requests at period end are treated as right-censored observations.
-- Unresolved records are excluded from completion-time percentiles but included in unresolved-rate denominators.
-- Negative date differences are flagged and excluded from completion-time percentile calculations.
-- Spatially unmatched requests are retained and reported.
+- Requests measure reported demand, not unique underlying problems or unmet need.
+- Closure timestamps are administrative records, not quality audits.
+- Open requests at period end are right-censored observations (true duration unknown).
+- Geographic comparisons use case-mix-adjusted rates (direct standardization by service-category composition). This controls for one source of confounding — it does not establish causal or equity claims.
+- 5.2% of requests lack a service category and cannot participate in the case-mix standardization.
+- The source data contains a typographical variant in the SWMA agency label (`Admistration` vs `Administration`), normalized before analysis. Raw values are preserved in the staging table.
 
 ## License and attribution
 
-Original project writing, documentation, and visual outputs are licensed under [CC BY 4.0](LICENSE.md). Source code is licensed under [MIT](LICENSE-CODE.md). DC source data remain subject to source terms and attribution requirements.
+Original project writing, documentation, and visual outputs: [CC BY 4.0](LICENSE.md). Source code: [MIT](LICENSE-CODE.md). DC source data remain subject to source terms and attribution requirements.

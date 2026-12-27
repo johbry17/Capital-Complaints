@@ -4,174 +4,237 @@
     "href": "reports/methods.html",
     "title": "Methods",
     "section": "",
-    "text": "All extraction, cleaning, spatial assignment, loading, validation, and result export steps are implemented in one reproducible notebook: notebooks/01_exploration.ipynb."
+    "text": "The complete pipeline is implemented in one reproducible notebook: notebooks/01_exploration.ipynb. It performs extraction, cleaning, spatial assignment, database loading, validation, and export in sequence.\nArcGIS REST API\n  → Parquet cache (raw, UTC epoch-ms)\n  → temporal filter + category normalization\n  → deduplication\n  → GeoPandas spatial join\n  → PostgreSQL (staging + analytics schemas)\n  → SQL analytical views\n  → CSV exports + Plotly HTML charts"
   },
   {
-    "objectID": "reports/methods.html#pipeline-summary",
-    "href": "reports/methods.html#pipeline-summary",
+    "objectID": "reports/methods.html#pipeline-overview",
+    "href": "reports/methods.html#pipeline-overview",
     "title": "Methods",
     "section": "",
-    "text": "All extraction, cleaning, spatial assignment, loading, validation, and result export steps are implemented in one reproducible notebook: notebooks/01_exploration.ipynb."
+    "text": "The complete pipeline is implemented in one reproducible notebook: notebooks/01_exploration.ipynb. It performs extraction, cleaning, spatial assignment, database loading, validation, and export in sequence.\nArcGIS REST API\n  → Parquet cache (raw, UTC epoch-ms)\n  → temporal filter + category normalization\n  → deduplication\n  → GeoPandas spatial join\n  → PostgreSQL (staging + analytics schemas)\n  → SQL analytical views\n  → CSV exports + Plotly HTML charts"
   },
   {
-    "objectID": "reports/methods.html#extraction-and-pagination",
-    "href": "reports/methods.html#extraction-and-pagination",
+    "objectID": "reports/methods.html#extraction-and-caching",
+    "href": "reports/methods.html#extraction-and-caching",
     "title": "Methods",
-    "section": "Extraction and pagination",
-    "text": "Extraction and pagination\n\nSource API queried from ArcGIS REST.\nreturnIdsOnly=true first retrieves all source OBJECTID values.\nExtraction then paginates in 1,000-record OBJECTID chunks (WHERE OBJECTID IN (...)) to avoid large-offset query instability.\nCompleteness validated by comparing fetched row count to API returnCountOnly."
+    "section": "Extraction and caching",
+    "text": "Extraction and caching\nThe source layer is queried via ArcGIS REST using resultOffset pagination in 1,000-record pages, ordered by OBJECTID ASC. A completeness check compares the fetched row count to the API’’s returnCountOnly response before writing the cache. Subsequent runs load from the Parquet cache when the cached source count matches the current API count; otherwise the cache is refreshed."
+  },
+  {
+    "objectID": "reports/methods.html#temporal-filter",
+    "href": "reports/methods.html#temporal-filter",
+    "title": "Methods",
+    "section": "Temporal filter",
+    "text": "Temporal filter\nObservation window: [2025-01-01 00:00:00, 2026-01-01 00:00:00) (half-open interval, UTC).\nArcGIS esriFieldTypeDate fields are stored and returned as UTC Unix milliseconds. The filter is applied to epoch-millisecond values converted to timezone-naive timestamps, which are effectively UTC instants. The source layer is named “All Service Requests - 2025”; the UTC midnight boundary is consistent with the layer’’s own year scope."
+  },
+  {
+    "objectID": "reports/methods.html#category-normalization",
+    "href": "reports/methods.html#category-normalization",
+    "title": "Methods",
+    "section": "Category normalization",
+    "text": "Category normalization\nA persistent typographical variant in the source data (SWMA- Solid Waste Management Admistration, missing “ni”) is corrected to SWMA- Solid Waste Management Administration before PostgreSQL loading. The raw source value is preserved in staging.raw_service_requests_2025. The normalization map is defined as a Python constant and applied via pandas.Series.replace."
+  },
+  {
+    "objectID": "reports/methods.html#deduplication",
+    "href": "reports/methods.html#deduplication",
+    "title": "Methods",
+    "section": "Deduplication",
+    "text": "Deduplication\nRecords are sorted by ['servicerequestid', 'edited', 'objectid'] with na_position='first' (NaT edited treated as oldest), then deduplicated on SERVICEREQUESTID keeping the last record (highest OBJECTID). The EDITED field is entirely null in the current extract, so deduplication is effectively by OBJECTID. Records with null SERVICEREQUESTID are dropped and counted separately. The current extract contains no within-window duplicate service request IDs."
+  },
+  {
+    "objectID": "reports/methods.html#spatial-assignment",
+    "href": "reports/methods.html#spatial-assignment",
+    "title": "Methods",
+    "section": "Spatial assignment",
+    "text": "Spatial assignment\nRequest points are projected to EPSG:26985 (DC State Plane, NAD83) — the native CRS reported by both source layers. Cluster polygons are fetched from the ArcGIS REST layer in the same CRS.\nAssignment uses a two-step spatial join:\n\nPrimary predicate (within): point must be strictly inside a cluster polygon.\nFallback (intersects): points not matched in step 1 — typically on shared boundaries — are tested against all polygons. Where multiple polygons match, the alphabetically first cluster name is selected deterministically.\n\nRecords without valid coordinates (zero in this extract) or with no polygon match (55 records, 0.012%) are retained in the analytical table with cluster_name = NULL."
+  },
+  {
+    "objectID": "reports/methods.html#outcome-variable-construction",
+    "href": "reports/methods.html#outcome-variable-construction",
+    "title": "Methods",
+    "section": "Outcome variable construction",
+    "text": "Outcome variable construction\nunresolved_at_period_end: TRUE when resolutiondate is null or &gt;= 2026-01-01 00:00:00 (resolved after the observation window). These are right-censored observations — the request was open at December 31; it may have been closed subsequently. Right censoring is a standard survival-analysis term; in this context it means the true duration is unknown, only a lower bound.\nresolution_hours / resolution_days: Computed from ADDDATE to RESOLUTIONDATE for completed requests. Set to null for unresolved records so they never appear in timing statistics.\nresolved_with_negative_duration: Flags records where RESOLUTIONDATE &lt; ADDDATE. No such records exist in the current extract. These records would be excluded from timing percentiles but retained in denominators."
   },
   {
     "objectID": "reports/methods.html#database-design",
     "href": "reports/methods.html#database-design",
     "title": "Methods",
     "section": "Database design",
-    "text": "Database design\n\nstaging.raw_service_requests_2025: source-preserving ingest table.\nstaging.neighborhood_clusters: cluster boundary attributes + geometry WKT.\nanalytics.service_requests_2025: deduplicated analytical table with cluster assignment and derived flags.\n\nSchema and indexes are defined in sql/01_schema.sql."
-  },
-  {
-    "objectID": "reports/methods.html#cleaning-and-metric-construction",
-    "href": "reports/methods.html#cleaning-and-metric-construction",
-    "title": "Methods",
-    "section": "Cleaning and metric construction",
-    "text": "Cleaning and metric construction\n\nEpoch-millisecond ArcGIS dates converted to timestamps.\nRequests deduplicated on SERVICEREQUESTID (latest record retained by EDITED, OBJECTID).\nResolution durations computed from ADDDATE to RESOLUTIONDATE.\nUnresolved-at-period-end indicator captures right-censored records.\nNegative duration records are flagged and excluded from percentile timing metrics."
-  },
-  {
-    "objectID": "reports/methods.html#spatial-join",
-    "href": "reports/methods.html#spatial-join",
-    "title": "Methods",
-    "section": "Spatial join",
-    "text": "Spatial join\n\nGeoPandas point-in-polygon join from request points to cluster polygons.\nCRS inspected from metadata and harmonized before join.\nPrimary predicate: within; fallback edge handling with intersects for boundary cases.\nDuplicate spatial matches are resolved to a single cluster and counted.\nUnmatched requests are retained and reported."
+    "text": "Database design\nSchema: staging.raw_service_requests_2025 (source-preserving ingest, pre-deduplication), staging.neighborhood_clusters (polygon attributes + geometry WKT), analytics.service_requests_2025 (deduplicated, normalized, spatially assigned). Both schemas are defined in sql/01_schema.sql. Tables are truncated and reloaded on each run."
   },
   {
     "objectID": "reports/methods.html#analytical-sql",
     "href": "reports/methods.html#analytical-sql",
     "title": "Methods",
     "section": "Analytical SQL",
-    "text": "Analytical SQL\nThree SQL analysis modules are implemented as views in sql/02_analysis.sql:\n\nThe City’s Inbox.\nThe Waiting Game.\nUnequal Service? (with a transparent case-mix-adjusted within-7-day comparison).\n\nValidation checks are implemented in sql/03_validation.sql."
+    "text": "Analytical SQL\nThree sets of analytical views are defined in sql/02_analysis.sql:\nAnalysis 1 — The City’’s Inbox: v_analysis1_service_category, v_analysis1_top_problem_types, v_analysis1_cluster_volume (supplementary, not in publication).\nAnalysis 2 — The Waiting Game: v_analysis2_resolution_by_category (minimum 200 total requests), v_analysis2_resolution_distribution (completed requests only, by time bucket).\nAnalysis 3 — Unequal Service?: v_analysis3_cluster_performance, v_analysis3_case_mix_adjusted."
   },
   {
-    "objectID": "reports/methods.html#limits",
-    "href": "reports/methods.html#limits",
+    "objectID": "reports/methods.html#case-mix-standardization",
+    "href": "reports/methods.html#case-mix-standardization",
     "title": "Methods",
-    "section": "Limits",
-    "text": "Limits\n\nResults are descriptive and observational.\nClosure timestamps are administrative outcomes, not direct quality audits.\nCluster-level comparisons can reflect reporting behavior and service mix composition."
+    "section": "Case-mix standardization",
+    "text": "Case-mix standardization\nThe v_analysis3_case_mix_adjusted view implements direct standardization:\n\nStandard population: citywide service-category composition (non-null categories with ≥500 requests). Weights sum to 1.0 within qualifying categories.\nCluster rates: per-category share of completed requests closed within 7 days (minimum 30 completed requests per cluster-category cell).\nStandardized rate: sum of (city_weight × cluster_rate) / sum(matched city_weights) — renormalized by the sum of matched weights so clusters with different category support remain on the same scale.\nCity baseline: same calculation applied citywide; uses the same eligible population as step 2.\nGap: standardized_cluster_rate − city_baseline_rate, in percentage points.\n\nWhat it measures: how much faster or slower a cluster’’s requests would close (at the 7-day threshold) if every cluster had the same service-category composition as the citywide average. It is a compositional comparison, not a causal estimate.\nWhat it does not measure: differences in request complexity within categories, geographic service-area characteristics, staffing levels, seasonal effects, or any other factor not captured by service category.\nCoverage: qualifying categories cover 92–100% of the city weight for all 37 clusters in the analysis. Clusters needing fewer than 8 qualifying categories are excluded."
+  },
+  {
+    "objectID": "reports/methods.html#validation",
+    "href": "reports/methods.html#validation",
+    "title": "Methods",
+    "section": "Validation",
+    "text": "Validation\nValidation checks in sql/03_validation.sql are executed after every load and exported to reports/assets/validation_results.json. Checks include raw extraction completeness, deduplication impact, missing fields, date validity, resolution status, spatial coverage, standardization weight coverage, and category normalization verification."
+  },
+  {
+    "objectID": "reports/methods.html#reproduction",
+    "href": "reports/methods.html#reproduction",
+    "title": "Methods",
+    "section": "Reproduction",
+    "text": "Reproduction\n\nInstall dependencies: pip install -r requirements.txt\nCreate a PostgreSQL database; configure .env from .env.example.\nRun notebooks/01_exploration.ipynb top-to-bottom. The notebook loads from the Parquet cache if valid; otherwise it extracts from the API (requires network access).\nRender the site: quarto render\nOpen docs/index.html.\n\nThe Parquet cache (data/requests_2025.parquet) and all chart assets are included in the repository to allow site rendering without re-running the notebook."
+  },
+  {
+    "objectID": "reports/methods.html#limitations",
+    "href": "reports/methods.html#limitations",
+    "title": "Methods",
+    "section": "Limitations",
+    "text": "Limitations\n\nAdministrative closure timestamps are not quality audits.\nThe case-mix adjustment controls for category composition only.\nCluster-level comparisons may reflect reporting behavior differences, not just service delivery.\nThe EDITED field is fully null; deduplication cannot prefer the most recently edited version.\n22,865 records (5.2%) have no service category and cannot participate in the case-mix standardization.\nResults cover the DC calendar year 2025 as defined by UTC midnight boundaries in the source layer."
   },
   {
     "objectID": "reports/analysis.html",
     "href": "reports/analysis.html",
     "title": "Analysis",
     "section": "",
-    "text": "High-volume reporting is concentrated in sanitation and parking-enforcement request categories, with substantial differences in request counts across neighborhood clusters."
+    "text": "DC’’s 311 system recorded 440,562 service requests in 2025. The distribution of what residents reported is not evenly spread across service types.\n\n\n\n\n\n\n\n\n\n\nSolid waste management accounts for more than half of all requests — garbage collection, bulk pickup, recycling, illegal dumping, and sanitation enforcement combined. Parking enforcement is a distant second at about one in five requests. Everything else runs well behind. These two categories aren’t just the busiest; they define the shape of the city’’s administrative workload.\n\n\n\n\n\n\n\n\n\n\n\nBulk collection alone accounts for 67,000 requests — more than the entire parking enforcement category generates in parking-permit violations. At the top of the list, the city’’s 311 workload looks like a schedule: pickup windows, collection routes, enforcement sweeps."
   },
   {
     "objectID": "reports/analysis.html#the-citys-inbox",
     "href": "reports/analysis.html#the-citys-inbox",
     "title": "Analysis",
     "section": "",
-    "text": "High-volume reporting is concentrated in sanitation and parking-enforcement request categories, with substantial differences in request counts across neighborhood clusters."
+    "text": "DC’’s 311 system recorded 440,562 service requests in 2025. The distribution of what residents reported is not evenly spread across service types.\n\n\n\n\n\n\n\n\n\n\nSolid waste management accounts for more than half of all requests — garbage collection, bulk pickup, recycling, illegal dumping, and sanitation enforcement combined. Parking enforcement is a distant second at about one in five requests. Everything else runs well behind. These two categories aren’t just the busiest; they define the shape of the city’’s administrative workload.\n\n\n\n\n\n\n\n\n\n\n\nBulk collection alone accounts for 67,000 requests — more than the entire parking enforcement category generates in parking-permit violations. At the top of the list, the city’’s 311 workload looks like a schedule: pickup windows, collection routes, enforcement sweeps."
   },
   {
     "objectID": "reports/analysis.html#the-waiting-game",
     "href": "reports/analysis.html#the-waiting-game",
     "title": "Analysis",
     "section": "2) The Waiting Game",
-    "text": "2) The Waiting Game\n\nResolution speed by service category\n\n\n\nResolution-time distributions\n\nThe primary completion-speed metric is the median closure time; the 90th percentile shows slower-tail behavior. Unresolved requests are excluded from completion-time percentiles and reported separately.\nAcross all completed requests, the median closure time was 2.79 days and the 90th percentile was 15.71 days."
+    "text": "2) The Waiting Game\nSpeed varies by more than an order of magnitude across service types. The aggregate median closure time of 2.79 days conceals a wide range.\n\nResolution speed by service type\n\n\n\n\n\n\n\n\nParking enforcement closes in minutes at the median. The 311 call center closes instantly — many entries are informational requests logged and closed in the same transaction. At the other extreme, SIOD has a median closure time of 57 days and leaves more than half its requests unresolved at year end.\nThe 90th percentile is a more revealing number than the median for most categories. Even parking enforcement, which closes most tickets in hours, has a 90th percentile above a day for some request types. For categories like street and bridge maintenance, the 90th percentile stretches to weeks.\nBubble size encodes total request volume; color encodes the share of requests left unresolved. High-volume categories like solid waste have relatively low unresolved rates. Some lower-volume categories have both long median times and high unresolved shares — a combination that suggests either complex work, resource constraints, or both.\n\n\nHow resolution time is distributed\n\n\n\n\n\n\n\n\nThe chart normalizes each service type to show the share of its completed requests in each time bucket. This makes distributions comparable regardless of category size.\n311 Call Center and parking enforcement are almost entirely resolved on the same day. Solid waste management mostly closes within a week — the rhythm of scheduled collection. Street and bridge maintenance and driver and vehicle services spread across a much wider range.\nAcross all completed requests citywide, 71.6% closed within seven days."
   },
   {
     "objectID": "reports/analysis.html#unequal-service",
     "href": "reports/analysis.html#unequal-service",
     "title": "Analysis",
     "section": "3) Unequal Service?",
-    "text": "3) Unequal Service?\n\nCluster performance map (median closure time)\n\nHover text reports cluster name, total requests, completed requests used in percentile calculations, median closure time, 90th-percentile closure time, and unresolved share.\n\n\nCase-mix-adjusted comparison\n\nThis adjusted view standardizes each cluster’s within-7-day completion rate using citywide service-category weights. It is a compositional adjustment, not a causal estimate.\nRaw cluster medians should be interpreted with care: differences can reflect service mix, reporting behavior, and request complexity as well as operational performance."
+    "text": "3) Unequal Service?\nThe first question is whether geographic differences in median closure time exist. The second — harder — question is whether those differences reflect genuine service-delivery gaps or simply differences in what kinds of requests different neighborhoods submit.\n\nCluster performance map\n\n\n\n\n\n\n\n\nThe map shows median closure time by DC neighborhood cluster. Clusters with fewer than 100 completed requests are shown without color — insufficient sample to report a stable estimate.\nGeographic variation exists, but interpreting raw medians is treacherous. Neighborhoods that generate more solid-waste requests will tend to show higher medians than neighborhoods that generate more parking-enforcement requests, because those two categories close at very different speeds. The mix matters as much as the speed.\n\n\nCase-mix-adjusted 7-day completion gap\n\n\n\n\n\n\n\n\nThis chart addresses the composition problem. Each cluster’‘s within-seven-day completion rate is standardized to the citywide service-category distribution, then compared to the city average computed over the same categories. The result — expressed in percentage points — estimates how much faster or slower a cluster’’s requests would close if every cluster had the same mix of service types.\nAfter that adjustment, the spread is real and substantial. Cluster 8 (Downtown, Chinatown) completes about 8 percentage points more of its requests within seven days than the citywide average. Cluster 16 (Colonial Village, Shepherd Park) completes about 8 points fewer. The range from fastest to slowest spans roughly 16 percentage points.\nThe clusters at the bottom of the chart are mostly in upper Northwest DC. This is a descriptive observation, not a finding of discrimination or inequitable intent. Upper Northwest neighborhoods tend to generate more urban forestry requests — a slower-closing category — and may have request types within categories that differ from the citywide average in ways this adjustment does not fully capture.\nThe adjusted comparison is better than the raw median, but it is still not a controlled experiment. The composition adjustment removes one source of variation; it cannot remove all of them.\n\n\n\n\n\n\nNote\n\n\n\nMethodology note: Standardized rates are computed using direct standardization — each cluster’’s per-category completion rates are weighted by the citywide category distribution, then averaged. Only qualifying categories (≥500 citywide requests, ≥30 completed requests per cluster) contribute. Rates are renormalized by the sum of matched weights so clusters with different category support remain comparable. Weights cover 92–100% of the qualifying city distribution for all 37 clusters in the analysis."
   },
   {
     "objectID": "reports/index.html",
     "href": "reports/index.html",
     "title": "Capital Complaints",
     "section": "",
-    "text": "How consistently does Washington, D.C., resolve the service requests residents submit?\nThis project uses District 311 records for calendar year 2025 and neighborhood-cluster geography to summarize what residents reported and how quickly requests were closed."
+    "text": "A 311 request is a small transaction. Someone calls a hotline or uses an app, describes a problem — a broken streetlight, an uncollected trash bag, an illegally parked car — and the city logs it, assigns it, and presumably does something about it.\nDo that at scale and you have a window into how a government actually functions day to day. Not the stated priorities, not the budget lines, but the lived rhythm of hundreds of thousands of small interactions between residents and the administrative apparatus they fund and depend on.\nIn 2025, Washington, D.C., logged 440,562 deduplicated 311 service requests. This project looks at all of them."
   },
   {
-    "objectID": "reports/index.html#research-question",
-    "href": "reports/index.html#research-question",
+    "objectID": "reports/index.html#what-residents-ask-their-city-to-do",
+    "href": "reports/index.html#what-residents-ask-their-city-to-do",
     "title": "Capital Complaints",
     "section": "",
-    "text": "How consistently does Washington, D.C., resolve the service requests residents submit?\nThis project uses District 311 records for calendar year 2025 and neighborhood-cluster geography to summarize what residents reported and how quickly requests were closed."
+    "text": "A 311 request is a small transaction. Someone calls a hotline or uses an app, describes a problem — a broken streetlight, an uncollected trash bag, an illegally parked car — and the city logs it, assigns it, and presumably does something about it.\nDo that at scale and you have a window into how a government actually functions day to day. Not the stated priorities, not the budget lines, but the lived rhythm of hundreds of thousands of small interactions between residents and the administrative apparatus they fund and depend on.\nIn 2025, Washington, D.C., logged 440,562 deduplicated 311 service requests. This project looks at all of them."
   },
   {
-    "objectID": "reports/index.html#observation-period-and-scope",
-    "href": "reports/index.html#observation-period-and-scope",
+    "objectID": "reports/index.html#the-research-question",
+    "href": "reports/index.html#the-research-question",
     "title": "Capital Complaints",
-    "section": "Observation period and scope",
-    "text": "Observation period and scope\n\nObservation window: 2025-01-01 through 2025-12-31.\nUnit of analysis: 311 service requests.\nGeography: DC neighborhood clusters (official planning/reporting units, not official neighborhood boundaries)."
+    "section": "The research question",
+    "text": "The research question\n\nHow consistently does Washington, D.C., resolve the service requests residents submit?\n\nThat question unpacks into three more specific ones:\n\nWhat did residents report, and which agencies handled it?\nHow fast were requests resolved, and what does the distribution look like by service type?\nAre there geographic differences in responsiveness, and do they hold up after accounting for the fact that different neighborhoods file different kinds of requests?"
+  },
+  {
+    "objectID": "reports/index.html#what-the-data-show",
+    "href": "reports/index.html#what-the-data-show",
+    "title": "Capital Complaints",
+    "section": "What the data show",
+    "text": "What the data show\nAbout 3.5% of requests remained open at December 31 — a small share overall, but highly concentrated. SIOD (a niche infrastructure category) left more than half its requests unresolved. Street and bridge maintenance left one in five open.\nCitywide, the median closure time was 2.79 days and the 90th percentile was 15.71 days — a right-skewed distribution that the aggregate median flatters. Categories vary enormously: parking enforcement closes in under two hours at the median; SIOD takes two months.\nAfter controlling for each cluster’s service-category composition, geographic differences in the share of requests resolved within seven days span roughly 16 percentage points — from about 8 percentage points above the citywide average to nearly 8 below. Some of that variation is likely driven by factors this analysis cannot directly observe: request complexity within categories, service area characteristics, staffing. But the gap is real."
   },
   {
     "objectID": "reports/index.html#what-this-publication-shows",
     "href": "reports/index.html#what-this-publication-shows",
     "title": "Capital Complaints",
     "section": "What this publication shows",
-    "text": "What this publication shows\n\nThe City’s Inbox: which service categories generated the most requests and where requests were concentrated.\nThe Waiting Game: median and 90th-percentile closure times by category, plus unresolved shares.\nUnequal Service?: cluster-level comparisons, including a case-mix-adjusted within-7-day comparison."
+    "text": "What this publication shows\nThe Analysis page examines the evidence:\n\nThe City’s Inbox — request volume by category, top problem types.\nThe Waiting Game — how long resolution takes, by service type, with time-bucket distributions.\nUnequal Service? — a map of median closure times by neighborhood cluster and a case-mix-adjusted comparison of 7-day completion rates.\n\nThe Data page documents sources, fields, and quality issues. The Methods page describes every step of the pipeline, including its assumptions and limits."
   },
   {
-    "objectID": "reports/index.html#principal-findings-2025",
-    "href": "reports/index.html#principal-findings-2025",
+    "objectID": "reports/index.html#what-this-publication-does-not-show",
+    "href": "reports/index.html#what-this-publication-does-not-show",
     "title": "Capital Complaints",
-    "section": "Principal findings (2025)",
-    "text": "Principal findings (2025)\n\nThe dataset contains 440,562 deduplicated 311 requests; 3.51% remained unresolved at period end.\nCitywide completion times were right-skewed: median 2.79 days vs 90th percentile 15.71 days.\nRequest volume was concentrated in sanitation and parking-enforcement categories.\nCluster-level median closure times varied materially, and some of that variation persisted after a simple service-mix adjustment."
-  },
-  {
-    "objectID": "reports/index.html#key-outputs",
-    "href": "reports/index.html#key-outputs",
-    "title": "Capital Complaints",
-    "section": "Key outputs",
-    "text": "Key outputs\nThe evidence lives on the Analysis page:\n\ncategory and problem-type rankings,\nresolution-time distributions,\nan interactive choropleth of cluster-level median closure time with unresolved rates and sample counts."
-  },
-  {
-    "objectID": "reports/index.html#important-interpretation-limits",
-    "href": "reports/index.html#important-interpretation-limits",
-    "title": "Capital Complaints",
-    "section": "Important interpretation limits",
-    "text": "Important interpretation limits\n\nRequests measure reported demand, not unique underlying problems.\nClosure dates indicate administrative closure, not guaranteed real-world remediation.\nOpen requests at period end are right-censored observations.\nCluster comparisons are descriptive; compositional differences in request type can affect raw medians."
+    "section": "What this publication does not show",
+    "text": "What this publication does not show\nA closed request is an administrative closure. It does not guarantee that the underlying problem was fixed, that the fix lasted, or that the resident was satisfied.\nRequest volume measures reported demand, not unmet need. Some neighborhoods may underreport. Some problems may never get a 311 ticket.\nThe geographic analysis is descriptive. The composition adjustment removes one source of confounding, but not all. These findings do not establish that the city is systematically disadvantaging any neighborhood — only that measurable differences exist."
   },
   {
     "objectID": "reports/data.html",
     "href": "reports/data.html",
     "title": "Data",
     "section": "",
-    "text": "DC GIS ArcGIS REST: All Service Requests - 2025\nhttps://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/18\nDC GIS ArcGIS REST: Neighborhood Clusters\nhttps://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/17"
+    "text": "Source\nDescription\nURL\n\n\n\n\nDC GIS ArcGIS REST\nService Requests layer (calendar year 2025)\nFeatureServer/18\n\n\nDC GIS ArcGIS REST\nNeighborhood Clusters layer\nMapServer/17"
   },
   {
     "objectID": "reports/data.html#sources",
     "href": "reports/data.html#sources",
     "title": "Data",
     "section": "",
-    "text": "DC GIS ArcGIS REST: All Service Requests - 2025\nhttps://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/ServiceRequests/FeatureServer/18\nDC GIS ArcGIS REST: Neighborhood Clusters\nhttps://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/17"
+    "text": "Source\nDescription\nURL\n\n\n\n\nDC GIS ArcGIS REST\nService Requests layer (calendar year 2025)\nFeatureServer/18\n\n\nDC GIS ArcGIS REST\nNeighborhood Clusters layer\nMapServer/17"
   },
   {
-    "objectID": "reports/data.html#attribution-and-license",
-    "href": "reports/data.html#attribution-and-license",
+    "objectID": "reports/data.html#observation-period",
+    "href": "reports/data.html#observation-period",
     "title": "Data",
-    "section": "Attribution and license",
-    "text": "Attribution and license\nDC government source data are used with source attribution. Written project content is licensed under CC BY 4.0 in this repository."
+    "section": "Observation period",
+    "text": "Observation period\nCalendar year 2025: 2025-01-01 00:00:00 UTC (inclusive) through 2026-01-01 00:00:00 UTC (exclusive). ArcGIS esriFieldTypeDate values are stored as UTC Unix milliseconds; the filter is applied in UTC."
+  },
+  {
+    "objectID": "reports/data.html#unit-of-analysis",
+    "href": "reports/data.html#unit-of-analysis",
+    "title": "Data",
+    "section": "Unit of analysis",
+    "text": "Unit of analysis\nDeduplicated 311 service requests. Where the source layer contains multiple records with the same SERVICEREQUESTID, the record with the highest OBJECTID is retained. The current extract has no within-window duplicates."
   },
   {
     "objectID": "reports/data.html#geographic-units",
     "href": "reports/data.html#geographic-units",
     "title": "Data",
     "section": "Geographic units",
-    "text": "Geographic units\nThis publication uses neighborhood clusters (stable planning/reporting units), not official neighborhood boundaries."
+    "text": "Geographic units\nAnalyses use DC neighborhood clusters — the city’’s official planning and reporting units. Clusters are not official neighborhood boundaries and do not map one-to-one with common neighborhood names. Each cluster covers several named neighborhoods; the cluster label in this publication combines the cluster identifier with the neighborhoods it contains."
   },
   {
-    "objectID": "reports/data.html#key-fields-used",
-    "href": "reports/data.html#key-fields-used",
+    "objectID": "reports/data.html#key-fields",
+    "href": "reports/data.html#key-fields",
     "title": "Data",
-    "section": "Key fields used",
-    "text": "Key fields used\n\nRequest identifiers: SERVICEREQUESTID, OBJECTID.\nService descriptors: SERVICETYPECODEDESCRIPTION, SERVICECODEDESCRIPTION.\nDates: ADDDATE, RESOLUTIONDATE, SERVICEDUEDATE, SERVICEORDERDATE.\nStatus fields: SERVICEORDERSTATUS, STATUS_CODE.\nCoordinates: XCOORD, YCOORD, LATITUDE, LONGITUDE.\nGeography: neighborhood cluster name and label from cluster polygons."
+    "section": "Key fields",
+    "text": "Key fields\n\n\n\n\n\n\n\nField\nDescription\n\n\n\n\nSERVICEREQUESTID\nPrimary business identifier for the request\n\n\nOBJECTID\nArcGIS internal row identifier (used for deduplication)\n\n\nSERVICETYPECODEDESCRIPTION\nService category (agency-level grouping)\n\n\nSERVICECODEDESCRIPTION\nProblem type (specific request type within category)\n\n\nADDDATE\nTimestamp when the request was created (UTC)\n\n\nRESOLUTIONDATE\nTimestamp when the request was administratively closed (UTC)\n\n\nSERVICEORDERSTATUS / STATUS_CODE\nClosure status codes\n\n\nXCOORD / YCOORD\nProjected coordinates (EPSG:26985, DC State Plane NAD83)\n\n\nLATITUDE / LONGITUDE\nGeographic coordinates (WGS84)"
   },
   {
-    "objectID": "reports/data.html#data-quality-notes",
-    "href": "reports/data.html#data-quality-notes",
+    "objectID": "reports/data.html#category-normalization",
+    "href": "reports/data.html#category-normalization",
     "title": "Data",
-    "section": "Data quality notes",
-    "text": "Data quality notes\n\nMissing and invalid coordinates are tracked and reported.\nOpen requests at period end are retained as unresolved/right-censored observations.\nRequests with negative date differences are flagged and excluded from completion-time percentiles.\nSpatially unmatched requests are retained and reported as unmatched.\nService due dates are nearly complete in 2025 records (440,548 of 440,562 deduplicated requests)."
+    "section": "Category normalization",
+    "text": "Category normalization\nThe source data contains a persistent typographical variant in the SWMA agency label: SWMA- Solid Waste Management Admistration (missing “ni”). This variant and the correctly spelled label refer to the same agency. The typo affects approximately 174,000 records (39.6% of the total); the remaining 56,000 SWMA records carry the correct spelling. Both are normalized to SWMA- Solid Waste Management Administration before analysis. Raw source values are preserved in the staging database table."
+  },
+  {
+    "objectID": "reports/data.html#data-quality",
+    "href": "reports/data.html#data-quality",
+    "title": "Data",
+    "section": "Data quality",
+    "text": "Data quality\n\n\n\n\n\n\n\n\nIssue\nCount\nNotes\n\n\n\n\nMissing service category\n22,865 (5.2%)\nSERVICETYPECODEDESCRIPTION is null; labeled “Unclassified” in charts\n\n\nUnresolved at period end\n15,481 (3.51%)\nResolution date null or after Dec 31; treated as right-censored\n\n\nNegative resolution durations\n0\nNo records with RESOLUTIONDATE &lt; ADDDATE\n\n\nSpatially unmatched\n55 (0.012%)\nNo valid cluster assignment; retained with null cluster\n\n\nMissing coordinates\n0\nAll records have valid XY coordinates"
+  },
+  {
+    "objectID": "reports/data.html#source-limitations",
+    "href": "reports/data.html#source-limitations",
+    "title": "Data",
+    "section": "Source limitations",
+    "text": "Source limitations\n\nAdministrative closure does not confirm that the underlying problem was resolved or the work was completed.\nRequest volume reflects reported demand, not necessarily unmet need or the prevalence of a problem.\nThe EDITED field (intended to record the last modification timestamp) is null for all records in this extract, limiting deduplication to OBJECTID ordering.\nThe source data includes several source-data typographical inconsistencies beyond SWMA (Urban Forrestry for Urban Forestry; Toa- prefix inconsistency). Raw labels are preserved in staging; a subset are normalized for display only."
+  },
+  {
+    "objectID": "reports/data.html#attribution-and-licensing",
+    "href": "reports/data.html#attribution-and-licensing",
+    "title": "Data",
+    "section": "Attribution and licensing",
+    "text": "Attribution and licensing\nDC government source data are used with attribution under DC Open Data terms. Written analysis and visualizations in this repository are licensed under CC BY 4.0. Source code is licensed under MIT."
   }
 ]
