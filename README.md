@@ -114,3 +114,9 @@ The Parquet cache and all chart assets are included in the repository. The site 
 ## License and attribution
 
 Original project writing, documentation, and visual outputs: [CC BY 4.0](LICENSE.md). Source code: [MIT](LICENSE-CODE.md). DC source data remain subject to source terms and attribution requirements.
+
+## Author
+
+Bryan Johns, December 2026  
+[bryan.johns@informedwanderer.com](mailto:bryan.johns@informedwanderer.com) | [LinkedIn](https://www.linkedin.com/in/b-johns/) | [GitHub](https://github.com/johbry17) | [Portfolio](https://informedwanderer.com)  
+— Fluent in Data. Fluent in Human.
