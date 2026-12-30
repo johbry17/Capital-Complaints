@@ -19,13 +19,13 @@ ArcGIS REST API
 
 ## Extraction and caching
 
-The source layer is queried via ArcGIS REST using `resultOffset` pagination in 1,000-record pages, ordered by `OBJECTID ASC`. A completeness check compares the fetched row count to the API''s `returnCountOnly` response before writing the cache. Subsequent runs load from the Parquet cache when the cached source count matches the current API count; otherwise the cache is refreshed.
+The source layer is queried via ArcGIS REST using `resultOffset` pagination in 1,000-record pages, ordered by `OBJECTID ASC`. A completeness check compares the fetched row count to the API's `returnCountOnly` response before writing the cache. Subsequent runs load from the Parquet cache when the cached source count matches the current API count; otherwise the cache is refreshed.
 
 ## Temporal filter
 
 **Observation window:** `[2025-01-01 00:00:00, 2026-01-01 00:00:00)` (half-open interval, UTC).
 
-ArcGIS `esriFieldTypeDate` fields are stored and returned as UTC Unix milliseconds. The filter is applied to epoch-millisecond values converted to timezone-naive timestamps, which are effectively UTC instants. The source layer is named "All Service Requests - 2025"; the UTC midnight boundary is consistent with the layer''s own year scope.
+ArcGIS `esriFieldTypeDate` fields are stored and returned as UTC Unix milliseconds. The filter is applied to epoch-millisecond values converted to timezone-naive timestamps, which are effectively UTC instants. The source layer is named "All Service Requests - 2025"; the UTC midnight boundary is consistent with the layer's own year scope.
 
 ## Category normalization
 
@@ -62,7 +62,7 @@ Schema: `staging.raw_service_requests_2025` (source-preserving ingest, pre-dedup
 
 Three sets of analytical views are defined in `sql/02_analysis.sql`:
 
-**Analysis 1 — The City''s Inbox:**  `v_analysis1_service_category`, `v_analysis1_top_problem_types`, `v_analysis1_cluster_volume` (supplementary, not in publication).
+**Analysis 1 — The City's Inbox:**  `v_analysis1_service_category`, `v_analysis1_top_problem_types`, `v_analysis1_cluster_volume` (supplementary, not in publication).
 
 **Analysis 2 — The Waiting Game:** `v_analysis2_resolution_by_category` (minimum 200 total requests), `v_analysis2_resolution_distribution` (completed requests only, by time bucket).
 
@@ -78,7 +78,7 @@ The `v_analysis3_case_mix_adjusted` view implements direct standardization:
 4. **City baseline:** same calculation applied citywide; uses the same eligible population as step 2.
 5. **Gap:** standardized_cluster_rate − city_baseline_rate, in percentage points.
 
-**What it measures:** how much faster or slower a cluster''s requests would close (at the 7-day threshold) if every cluster had the same service-category composition as the citywide average. It is a compositional comparison, not a causal estimate.
+**What it measures:** how much faster or slower a cluster's requests would close (at the 7-day threshold) if every cluster had the same service-category composition as the citywide average. It is a compositional comparison, not a causal estimate.
 
 **What it does not measure:** differences in request complexity within categories, geographic service-area characteristics, staffing levels, seasonal effects, or any other factor not captured by service category.
 

@@ -23,11 +23,13 @@ That question unpacks into three more specific ones:
 
 ## What the data show
 
-About **3.5% of requests** remained open at December 31 — a small share overall, but highly concentrated. SIOD (a niche infrastructure category) left more than half its requests unresolved. Street and bridge maintenance left one in five open.
+**The city's inbox is dominated by two categories.** Solid waste management — garbage collection, bulk pickup, recycling, illegal dumping, sanitation enforcement — accounts for 52% of all requests. Parking enforcement accounts for another 20%. Together, those two agencies handle nearly three-quarters of everything the city hears.
 
-Citywide, the median closure time was **2.79 days** and the 90th percentile was **15.71 days** — a right-skewed distribution that the aggregate median flatters. Categories vary enormously: parking enforcement closes in under two hours at the median; SIOD takes two months.
+**The median looks fine. The tail doesn't.** Citywide, the median closure time was **2.79 days**; the 90th percentile was **15.71 days** — a five-to-one ratio that the aggregate median flatters. A small share of requests wait much longer: SIOD (a niche inspection category) has a median of 57 days and left more than half its requests unresolved. Street and bridge maintenance left one in five open.
 
-After controlling for each cluster's service-category composition, geographic differences in the share of requests resolved within seven days span roughly **16 percentage points** — from about 8 percentage points above the citywide average to nearly 8 below. Some of that variation is likely driven by factors this analysis cannot directly observe: request complexity within categories, service area characteristics, staffing. But the gap is real.
+**About 3.5% of requests** remained open at December 31. That's a small share overall, but it's highly concentrated in a handful of slower-moving categories.
+
+**After controlling for service-category composition, geographic differences are real.** Raw neighborhood comparisons are misleading — a cluster that generates mostly parking requests will look faster than one that generates mostly solid-waste requests, regardless of how well either is served. Adjusting for this composition effect, geographic differences in the share of requests resolved within seven days span roughly **16 percentage points** across the 37 neighborhood clusters with sufficient data: from about 8 percentage points above the citywide average to nearly 8 below. The pattern is not simply a function of neighborhood wealth.
 
 ## What this publication shows
 

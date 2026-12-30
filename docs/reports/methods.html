@@ -354,12 +354,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="extraction-and-caching" class="level2">
 <h2 class="anchored" data-anchor-id="extraction-and-caching">Extraction and caching</h2>
-<p>The source layer is queried via ArcGIS REST using <code>resultOffset</code> pagination in 1,000-record pages, ordered by <code>OBJECTID ASC</code>. A completeness check compares the fetched row count to the API’’s <code>returnCountOnly</code> response before writing the cache. Subsequent runs load from the Parquet cache when the cached source count matches the current API count; otherwise the cache is refreshed.</p>
+<p>The source layer is queried via ArcGIS REST using <code>resultOffset</code> pagination in 1,000-record pages, ordered by <code>OBJECTID ASC</code>. A completeness check compares the fetched row count to the API’s <code>returnCountOnly</code> response before writing the cache. Subsequent runs load from the Parquet cache when the cached source count matches the current API count; otherwise the cache is refreshed.</p>
 </section>
 <section id="temporal-filter" class="level2">
 <h2 class="anchored" data-anchor-id="temporal-filter">Temporal filter</h2>
 <p><strong>Observation window:</strong> <code>[2025-01-01 00:00:00, 2026-01-01 00:00:00)</code> (half-open interval, UTC).</p>
-<p>ArcGIS <code>esriFieldTypeDate</code> fields are stored and returned as UTC Unix milliseconds. The filter is applied to epoch-millisecond values converted to timezone-naive timestamps, which are effectively UTC instants. The source layer is named “All Service Requests - 2025”; the UTC midnight boundary is consistent with the layer’’s own year scope.</p>
+<p>ArcGIS <code>esriFieldTypeDate</code> fields are stored and returned as UTC Unix milliseconds. The filter is applied to epoch-millisecond values converted to timezone-naive timestamps, which are effectively UTC instants. The source layer is named “All Service Requests - 2025”; the UTC midnight boundary is consistent with the layer’s own year scope.</p>
 </section>
 <section id="category-normalization" class="level2">
 <h2 class="anchored" data-anchor-id="category-normalization">Category normalization</h2>
@@ -392,7 +392,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="analytical-sql" class="level2">
 <h2 class="anchored" data-anchor-id="analytical-sql">Analytical SQL</h2>
 <p>Three sets of analytical views are defined in <code>sql/02_analysis.sql</code>:</p>
-<p><strong>Analysis 1 — The City’’s Inbox:</strong> <code>v_analysis1_service_category</code>, <code>v_analysis1_top_problem_types</code>, <code>v_analysis1_cluster_volume</code> (supplementary, not in publication).</p>
+<p><strong>Analysis 1 — The City’s Inbox:</strong> <code>v_analysis1_service_category</code>, <code>v_analysis1_top_problem_types</code>, <code>v_analysis1_cluster_volume</code> (supplementary, not in publication).</p>
 <p><strong>Analysis 2 — The Waiting Game:</strong> <code>v_analysis2_resolution_by_category</code> (minimum 200 total requests), <code>v_analysis2_resolution_distribution</code> (completed requests only, by time bucket).</p>
 <p><strong>Analysis 3 — Unequal Service?:</strong> <code>v_analysis3_cluster_performance</code>, <code>v_analysis3_case_mix_adjusted</code>.</p>
 </section>
@@ -406,7 +406,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>City baseline:</strong> same calculation applied citywide; uses the same eligible population as step 2.</li>
 <li><strong>Gap:</strong> standardized_cluster_rate − city_baseline_rate, in percentage points.</li>
 </ol>
-<p><strong>What it measures:</strong> how much faster or slower a cluster’’s requests would close (at the 7-day threshold) if every cluster had the same service-category composition as the citywide average. It is a compositional comparison, not a causal estimate.</p>
+<p><strong>What it measures:</strong> how much faster or slower a cluster’s requests would close (at the 7-day threshold) if every cluster had the same service-category composition as the citywide average. It is a compositional comparison, not a causal estimate.</p>
 <p><strong>What it does not measure:</strong> differences in request complexity within categories, geographic service-area characteristics, staffing levels, seasonal effects, or any other factor not captured by service category.</p>
 <p><strong>Coverage:</strong> qualifying categories cover 92–100% of the city weight for all 37 clusters in the analysis. Clusters needing fewer than 8 qualifying categories are excluded.</p>
 </section>

@@ -1,7 +1,7 @@
 ﻿# Capital Complaints
 ## How Quickly Does Washington, D.C., Answer the Call?
 
-**[Overview](https://johbry17.github.io/Capital-Complaints/) · [Analysis](https://johbry17.github.io/Capital-Complaints/analysis.html) · [Data](https://johbry17.github.io/Capital-Complaints/data.html) · [Methods](https://johbry17.github.io/Capital-Complaints/methods.html)**
+**[Overview](https://johbry17.github.io/Capital-Complaints/) · [Analysis](https://johbry17.github.io/Capital-Complaints/reports/analysis.html) · [Data](https://johbry17.github.io/Capital-Complaints/reports/data.html) · [Methods](https://johbry17.github.io/Capital-Complaints/reports/methods.html)**
 
 ---
 
@@ -18,10 +18,10 @@ This project examines DC 311 service requests for calendar year 2025: what resid
 ## Key findings
 
 - **440,562** deduplicated 311 requests in 2025; **3.51%** remained unresolved at year end.
+- Solid waste management and parking enforcement together account for **72.7%** of all requests.
 - Citywide median closure time: **2.79 days**; 90th percentile: **15.71 days**.
-- Solid waste management accounts for more than half of all requests.
 - Resolution speed varies by more than an order of magnitude across service types — from under two hours (parking enforcement) to 57 days (SIOD median).
-- After controlling for service-category composition, geographic differences in the 7-day completion rate span **~16 percentage points** across the 37 neighborhood clusters with sufficient data.
+- After controlling for service-category composition, geographic differences in the 7-day completion rate span **~16 percentage points** across the 37 neighborhood clusters with sufficient data. The pattern does not follow a simple wealth gradient.
 
 ## Principal visualizations
 
@@ -52,7 +52,7 @@ Neighborhood clusters are official DC planning/reporting units, not official nei
 ```
 capital-complaints/
 ├── notebooks/
-│   └── 01_exploration.ipynb      # End-to-end pipeline
+│   └── 01_exploration.ipynb      # End-to-end pipeline: extraction → DB → SQL → charts
 ├── sql/
 │   ├── 01_schema.sql             # PostgreSQL schema and indexes
 │   ├── 02_analysis.sql           # Analytical views
@@ -62,16 +62,18 @@ capital-complaints/
 │   ├── analysis.qmd              # Analysis
 │   ├── data.qmd                  # Data documentation
 │   ├── methods.qmd               # Methods
-│   ├── assets/                   # Chart HTML exports + CSVs + PNGs
-│   │   └── img/                  # Static image exports (light + dark)
+│   ├── assets/                   # Chart HTML exports + CSVs + validation JSON
+│   │   └── img/                  # Static PNG exports (light + dark, 2× scale)
 │   └── themes/                   # SCSS themes (Observatory light/dark)
 ├── data/
 │   ├── requests_2025.parquet     # Cached raw extract
 │   └── requests_2025_meta.json   # Cache metadata
+├── docs/                         # Rendered site (GitHub Pages)
 ├── _quarto.yml
-├── requirements.txt
-└── .env.example
+└── requirements.txt
 ```
+
+**Visualization source code** lives in the final section of `notebooks/01_exploration.ipynb`. It reads the exported CSVs from `reports/assets/` and generates all chart HTML and PNG files. The chart assets are committed to the repository so the site can be re-rendered without re-running the notebook or the database.
 
 ## Reproduction
 
@@ -93,14 +95,14 @@ capital-complaints/
    ```
    notebooks/01_exploration.ipynb
    ```
-   The notebook loads from `data/requests_2025.parquet` if the cache is current; otherwise it extracts from the ArcGIS API (requires network access and ~440K record pagination).
+   The notebook loads from `data/requests_2025.parquet` if the cache is current; otherwise it extracts from the ArcGIS API (requires network access and ~440K record pagination). The final section generates all chart HTML and PNG exports.
 6. Render the site:
    ```bash
    quarto render
    ```
 7. Open `docs/index.html`.
 
-The Parquet cache and all chart assets are included in the repository. The site can be re-rendered without re-running the notebook.
+The Parquet cache and all chart assets are committed to the repository. The site can be re-rendered without re-running the notebook. Chart HTML and PNGs can be regenerated from the exported CSVs without re-running the full pipeline (requires the visualization cells only).
 
 ## Methodological notes
 
@@ -117,6 +119,6 @@ Original project writing, documentation, and visual outputs: [CC BY 4.0](LICENSE
 
 ## Author
 
-Bryan Johns, December 2026  
+Bryan Johns, December 2025  
 [bryan.johns@informedwanderer.com](mailto:bryan.johns@informedwanderer.com) | [LinkedIn](https://www.linkedin.com/in/b-johns/) | [GitHub](https://github.com/johbry17) | [Portfolio](https://informedwanderer.com)  
 — Fluent in Data. Fluent in Human.

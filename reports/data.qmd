@@ -19,7 +19,7 @@ Deduplicated 311 service requests. Where the source layer contains multiple reco
 
 ## Geographic units
 
-Analyses use **DC neighborhood clusters** — the city''s official planning and reporting units. Clusters are not official neighborhood boundaries and do not map one-to-one with common neighborhood names. Each cluster covers several named neighborhoods; the cluster label in this publication combines the cluster identifier with the neighborhoods it contains.
+Analyses use **DC neighborhood clusters** — the city's official planning and reporting units. Clusters are not official neighborhood boundaries and do not map one-to-one with common neighborhood names. Each cluster covers several named neighborhoods; the cluster label in this publication combines the cluster identifier with the neighborhoods it contains.
 
 ## Key fields
 
