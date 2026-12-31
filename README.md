@@ -1,13 +1,24 @@
 ﻿# Capital Complaints
-## How Quickly Does Washington, D.C., Answer the Call?
 
-**[Overview](https://johbry17.github.io/Capital-Complaints/) · [Analysis](https://johbry17.github.io/Capital-Complaints/reports/analysis.html) · [Data](https://johbry17.github.io/Capital-Complaints/reports/data.html) · [Methods](https://johbry17.github.io/Capital-Complaints/reports/methods.html)**
+*How Quickly Does Washington, D.C., Answer the Call?*
 
----
+An examination of 440,000+ municipal service requests reveals what residents are asking for, how long the city takes to respond, and how consistently it delivers across the District.
 
-A 311 request is a small transaction between a resident and their city government. At scale, 440,000 of them tell you something about how that government actually works.
+🔗 [Read the published study](https://johbry17.github.io/Capital-Complaints/)
 
-This project examines DC 311 service requests for calendar year 2025: what residents reported, how quickly requests were resolved, and whether geographic differences in responsiveness persist after accounting for the mix of service types each neighborhood submits.
+## Contents
+
+- [Overview](#overview)
+- [Research Question](#research-question)
+- [Key Findings](#key-findings)
+- [Visualizations](#visualizations)
+- [Data Sources](#data-sources)
+- [Technology Stack](#technology-stack)
+- [Repository Structure](#repository-structure)
+- [Reproduction](#reproduction)
+- [Methodological Considerations](#methodological-considerations)
+- [License and Attribution](#license-and-attribution)
+- [Author](#author)
 
 ---
 
@@ -25,10 +36,13 @@ This project examines DC 311 service requests for calendar year 2025: what resid
 
 ## Principal visualizations
 
-| Light | Dark |
-|-------|------|
-| ![Service category volume](reports/assets/img/category_volume_light.png) | ![Service category volume](reports/assets/img/category_volume_dark.png) |
-| ![Case-mix adjusted](reports/assets/img/case_mix_adjusted_light.png) | ![Case-mix adjusted](reports/assets/img/case_mix_adjusted_dark.png) |
+![Distribution of DC 311 service requests by service category, showing the concentration of reported demand among a small number of categories.](reports/assets/img/category_volume_light.png#gh-light-mode-only)  
+![Distribution of DC 311 service requests by service category, showing the concentration of reported demand among a small number of categories.](reports/assets/img/category_volume_dark.png#gh-dark-mode-only)  
+*Demand is heavily concentrated in a small number of municipal services. Solid waste management and parking enforcement together account for 72.7% of requests, meaning overall citywide performance is strongly influenced by these two categories.*
+
+![Case-mix-adjusted seven-day completion rates across DC neighborhood clusters, highlighting geographic variation in municipal responsiveness after accounting for differences in service-category composition.](reports/assets/img/case_mix_adjusted_light.png#gh-light-mode-only)  
+![Case-mix-adjusted seven-day completion rates across DC neighborhood clusters, highlighting geographic variation in municipal responsiveness after accounting for differences in service-category composition.](reports/assets/img/case_mix_adjusted_dark.png#gh-dark-mode-only)  
+*Geographic variation persists even after accounting for differences in the types of requests submitted by each cluster. The adjusted seven-day completion rates span approximately 16 percentage points, and the pattern does not follow a simple wealth gradient. Case-mix adjustment makes comparisons more meaningful, but does not establish the causes of these differences.*
 
 ---
 
@@ -119,6 +133,6 @@ Original project writing, documentation, and visual outputs: [CC BY 4.0](LICENSE
 
 ## Author
 
-Bryan Johns, December 2025  
+**Bryan Johns** · December 2026  
 [bryan.johns@informedwanderer.com](mailto:bryan.johns@informedwanderer.com) | [LinkedIn](https://www.linkedin.com/in/b-johns/) | [GitHub](https://github.com/johbry17) | [Portfolio](https://informedwanderer.com)  
 — Fluent in Data. Fluent in Human.

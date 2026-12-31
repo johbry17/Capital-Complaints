@@ -6,9 +6,22 @@ project:
     - reports/analysis.qmd
     - reports/data.qmd
     - reports/methods.qmd
+  resources:
+    - reports/scripts/site.js
 
 website:
   title: "Capital Complaints"
+  description: "An analysis of 440,000+ Washington, D.C., 311 requests, examining service demand, resolution times, and geographic differences in municipal responsiveness."
+  site-url: "https://johbry17.github.io/Capital-Complaints/"
+  favicon: reports/images/favicon.ico
+  open-graph:
+    image: "/reports/images/capital-complaints-open-graph.png"
+    image-alt: "Capital Complaints: an illustrated Washington, D.C., streetscape representing the relationship between residents and municipal 311 services."
+  twitter-card:
+    image: "/reports/images/capital-complaints-open-graph.png"
+    image-alt: "Capital Complaints: an illustrated Washington, D.C., streetscape representing the relationship between residents and municipal 311 services."
+    card-style: summary_large_image
+  back-to-top-navigation: true
   navbar:
     left:
       - href: reports/index.qmd
@@ -23,19 +36,30 @@ website:
       - icon: github
         href: https://github.com/johbry17/Capital-Complaints
   page-footer:
-    left: "Data source: DC GIS 311 service requests and neighborhood clusters"
-    right: "Publication license: CC BY 4.0"
+    left: "Data source: DC GIS 311 service requests"
+    center: "© <span id='copyright-year'>2026</span> Bryan C. Johns"
+    right:
+      - text: "{{< fa laptop-code >}} Portfolio"
+        href: https://informedwanderer.com
+      - text: "{{< fa brands linkedin >}} LinkedIn"
+        href: https://www.linkedin.com/in/b-johns/
+      - text: "{{< fa brands github >}} GitHub"
+        href: https://github.com/johbry17
 
 format:
   html:
     theme:
       light: [cosmo, reports/themes/observatory-light.scss]
       dark: [darkly, reports/themes/observatory-dark.scss]
+    respect-user-color-scheme: true
     toc: true
     toc-depth: 2
     code-fold: true
     embed-resources: false
     smooth-scroll: true
+    include-after-body: # site.js for copyright year & back-to-top smooth scroll
+      - text: |
+          <script src="scripts/site.js"></script>
 
 execute:
   enabled: false
