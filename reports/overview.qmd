@@ -7,7 +7,7 @@ date-format: "MMMM YYYY"
 format:
   html:
     include-before-body:
-    - text: |
+      text: |
         <div style="text-align: center; margin-bottom: 1.5rem; border-radius: 8px; overflow: hidden;">
           <img src="images/capital_complaints_hero.png" alt="Washington, D.C., street scene with row houses, overlaid with icons representing service requests and text: 'Capital Complaints: How Quickly Does Washington, D.C., Answer the Call?'" style="max-width: 100%; height: auto;">
         </div>

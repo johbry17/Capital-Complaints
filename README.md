@@ -72,7 +72,7 @@ capital-complaints/
 │   ├── 02_analysis.sql           # Analytical views
 │   └── 03_validation.sql         # Validation checks
 ├── reports/
-│   ├── index.qmd                 # Overview
+│   ├── overview.qmd              # Overview
 │   ├── analysis.qmd              # Analysis
 │   ├── data.qmd                  # Data documentation
 │   ├── methods.qmd               # Methods

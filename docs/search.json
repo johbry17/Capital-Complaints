@@ -126,43 +126,43 @@
     "text": "3) Unequal Service?\nThe first question is whether geographic differences in median closure time exist. The second — harder — question is whether those differences reflect genuine service-delivery gaps or simply differences in what kinds of requests different neighborhoods submit.\n\nCluster performance map\n\n\n\n\n\n\n\n\nThe map shows median closure time by DC neighborhood cluster. Clusters with fewer than 100 completed requests are shown without color — insufficient sample to report a stable estimate.\nGeographic variation exists, but interpreting raw medians is treacherous. Neighborhoods that generate more solid-waste requests will tend to show higher medians than neighborhoods that generate more parking-enforcement requests, because those two categories close at very different speeds. The mix matters as much as the speed.\n\n\nCase-mix-adjusted 7-day completion gap\n\n\n\n\n\n\n\n\nThis chart addresses the composition problem. Each cluster’s within-seven-day completion rate is standardized to the citywide service-category distribution, then compared to the city average computed over the same categories. The result — expressed in percentage points — estimates how much faster or slower a cluster’s requests would close if every cluster had the same mix of service types.\nAfter that adjustment, the spread is real and substantial. Cluster 8 (Downtown, Chinatown) completes about 8 percentage points more of its requests within seven days than the citywide average. Cluster 16 (Colonial Village, Shepherd Park) completes about 8 points fewer. The range from fastest to slowest spans roughly 16 percentage points.\nThe clusters at the bottom of the chart are mostly in upper Northwest DC — a part of the city that tends to generate more urban forestry and solid-waste requests, which are slower-closing categories. This is a compositional observation: even after adjusting for category mix, the adjustment does not fully capture complexity within categories. Meanwhile, some clusters in Southeast DC — including Sheridan/Barry Farm (Cluster 37), Congress Heights (Cluster 39), and Historic Anacostia (Cluster 28) — perform above the citywide average. The pattern is not simply a function of neighborhood wealth or demographics.\nThe adjusted comparison is better than the raw median, but it is still not a controlled experiment. The composition adjustment removes one source of variation; it cannot remove all of them. These are descriptive findings about administrative closure records, not causal claims about service equity.\n\n\n\n\n\n\nNote\n\n\n\nMethodology note: Standardized rates are computed using direct standardization — each cluster’s per-category completion rates are weighted by the citywide category distribution, then averaged. Only qualifying categories (≥500 citywide requests, ≥30 completed requests per cluster) contribute. Rates are renormalized by the sum of matched weights so clusters with different category support remain comparable. Weights cover 92–100% of the qualifying city distribution for all 37 clusters in the analysis."
   },
   {
-    "objectID": "reports/index.html",
-    "href": "reports/index.html",
+    "objectID": "reports/overview.html",
+    "href": "reports/overview.html",
     "title": "Capital Complaints",
     "section": "",
     "text": "A 311 request is a small transaction. Someone calls a hotline or uses an app, describes a problem — a broken streetlight, an uncollected trash bag, an illegally parked car — and the city logs it, assigns it, and presumably does something about it.\nDo that at scale and you have a window into how a government actually functions day to day. Not the stated priorities, not the budget lines, but the lived rhythm of hundreds of thousands of small interactions between residents and the administrative apparatus they fund and depend on.\nIn 2025, Washington, D.C., logged 440,562 deduplicated 311 service requests. This project looks at all of them."
   },
   {
-    "objectID": "reports/index.html#what-residents-ask-their-city-to-do",
-    "href": "reports/index.html#what-residents-ask-their-city-to-do",
+    "objectID": "reports/overview.html#what-residents-ask-their-city-to-do",
+    "href": "reports/overview.html#what-residents-ask-their-city-to-do",
     "title": "Capital Complaints",
     "section": "",
     "text": "A 311 request is a small transaction. Someone calls a hotline or uses an app, describes a problem — a broken streetlight, an uncollected trash bag, an illegally parked car — and the city logs it, assigns it, and presumably does something about it.\nDo that at scale and you have a window into how a government actually functions day to day. Not the stated priorities, not the budget lines, but the lived rhythm of hundreds of thousands of small interactions between residents and the administrative apparatus they fund and depend on.\nIn 2025, Washington, D.C., logged 440,562 deduplicated 311 service requests. This project looks at all of them."
   },
   {
-    "objectID": "reports/index.html#the-research-question",
-    "href": "reports/index.html#the-research-question",
+    "objectID": "reports/overview.html#the-research-question",
+    "href": "reports/overview.html#the-research-question",
     "title": "Capital Complaints",
     "section": "The research question",
     "text": "The research question\n\nHow consistently does Washington, D.C., resolve the service requests residents submit?\n\nThat question unpacks into three more specific ones:\n\nWhat did residents report, and which agencies handled it?\nHow fast were requests resolved, and what does the distribution look like by service type?\nAre there geographic differences in responsiveness, and do they hold up after accounting for the fact that different neighborhoods file different kinds of requests?"
   },
   {
-    "objectID": "reports/index.html#what-the-data-show",
-    "href": "reports/index.html#what-the-data-show",
+    "objectID": "reports/overview.html#what-the-data-show",
+    "href": "reports/overview.html#what-the-data-show",
     "title": "Capital Complaints",
     "section": "What the data show",
     "text": "What the data show\nThe city’s inbox is dominated by two categories. Solid waste management — garbage collection, bulk pickup, recycling, illegal dumping, sanitation enforcement — accounts for 52% of all requests. Parking enforcement accounts for another 20%. Together, those two agencies handle nearly three-quarters of everything the city hears.\nThe median looks fine. The tail doesn’t. Citywide, the median closure time was 2.79 days; the 90th percentile was 15.71 days — a five-to-one ratio that the aggregate median flatters. A small share of requests wait much longer: SIOD (a niche inspection category) has a median of 57 days and left more than half its requests unresolved. Street and bridge maintenance left one in five open.\nAbout 3.5% of requests remained open at December 31. That’s a small share overall, but it’s highly concentrated in a handful of slower-moving categories.\nAfter controlling for service-category composition, geographic differences are real. Raw neighborhood comparisons are misleading — a cluster that generates mostly parking requests will look faster than one that generates mostly solid-waste requests, regardless of how well either is served. Adjusting for this composition effect, geographic differences in the share of requests resolved within seven days span roughly 16 percentage points across the 37 neighborhood clusters with sufficient data: from about 8 percentage points above the citywide average to nearly 8 below. The pattern is not simply a function of neighborhood wealth."
   },
   {
-    "objectID": "reports/index.html#what-this-publication-shows",
-    "href": "reports/index.html#what-this-publication-shows",
+    "objectID": "reports/overview.html#what-this-publication-shows",
+    "href": "reports/overview.html#what-this-publication-shows",
     "title": "Capital Complaints",
     "section": "What this publication shows",
     "text": "What this publication shows\nThe Analysis page examines the evidence:\n\nThe City’s Inbox — request volume by category, top problem types.\nThe Waiting Game — how long resolution takes, by service type, with time-bucket distributions.\nUnequal Service? — a map of median closure times by neighborhood cluster and a case-mix-adjusted comparison of 7-day completion rates.\n\nThe Data page documents sources, fields, and quality issues. The Methods page describes every step of the pipeline, including its assumptions and limits."
   },
   {
-    "objectID": "reports/index.html#what-this-publication-does-not-show",
-    "href": "reports/index.html#what-this-publication-does-not-show",
+    "objectID": "reports/overview.html#what-this-publication-does-not-show",
+    "href": "reports/overview.html#what-this-publication-does-not-show",
     "title": "Capital Complaints",
     "section": "What this publication does not show",
     "text": "What this publication does not show\nA closed request is an administrative closure. It does not guarantee that the underlying problem was fixed, that the fix lasted, or that the resident was satisfied.\nRequest volume measures reported demand, not unmet need. Some neighborhoods may underreport. Some problems may never get a 311 ticket.\nThe geographic analysis is descriptive. The composition adjustment removes one source of confounding, but not all. These findings do not establish that the city is systematically disadvantaging any neighborhood — only that measurable differences exist."
