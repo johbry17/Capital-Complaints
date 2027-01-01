@@ -8,15 +8,14 @@ An examination of 440,000+ municipal service requests reveals what residents are
 
 ## Contents
 
-- [Overview](#overview)
 - [Research Question](#research-question)
 - [Key Findings](#key-findings)
-- [Visualizations](#visualizations)
+- [Principal Visualizations](#principal-visualizations)
 - [Data Sources](#data-sources)
 - [Technology Stack](#technology-stack)
 - [Repository Structure](#repository-structure)
 - [Reproduction](#reproduction)
-- [Methodological Considerations](#methodological-considerations)
+- [Methodological Notes](#methodological-notes)
 - [License and Attribution](#license-and-attribution)
 - [Author](#author)
 
@@ -55,13 +54,13 @@ An examination of 440,000+ municipal service requests reveals what residents are
 
 Neighborhood clusters are official DC planning/reporting units, not official neighborhood boundaries.
 
-## Stack
+## Technology stack
 
 - **Python:** pandas, GeoPandas, SQLAlchemy, psycopg, Plotly, kaleido
 - **PostgreSQL:** staging and analytics schemas; SQL analytical views
 - **Quarto:** four-page static website, deployed to GitHub Pages
 
-## Repository layout
+## Repository structure
 
 ```
 capital-complaints/
